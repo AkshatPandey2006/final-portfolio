@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akshat Pandey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0b; --fg:#f4f4f5; --soft:#b4b4bb; --muted:#80808a;
+    --line:#26262b; --dot:#303036; --card:#111114; --chip:#18181c; --accent:#7c9cff; --green:#4ade80;
+    --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:hidden}
+  body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+
+  .page{max-width:900px;margin:0 auto;min-height:100vh}
+  .page::before,.page::after{content:"";position:absolute;top:0;bottom:0;width:2px;
+    background:radial-gradient(circle,var(--dot) 1px,transparent 1.4px) 0 0/2px 7px repeat-y}
+  .page::before{left:-1px}.page::after{right:-1px}
+  /* full-bleed dotted divider with junction dots, as in the inspiration */
+  .spacer,section,header,footer{position:relative}
+  .spacer::after,section::after,header::after,footer::after{content:"";position:absolute;left:50%;bottom:-1px;width:100vw;height:2px;transform:translateX(-50%);
+    background:radial-gradient(circle,var(--dot) 1px,transparent 1.4px) 0 0/7px 2px repeat-x;pointer-events:none}
+  .spacer::before,section::before,header::before,footer::before{content:"";position:absolute;left:-4px;bottom:-4px;width:calc(100% + 8px);height:8px;z-index:1;pointer-events:none;
+    background:radial-gradient(circle,#45454d 2px,transparent 2.6px) left center/8px 8px no-repeat,
+               radial-gradient(circle,#45454d 2px,transparent 2.6px) right center/8px 8px no-repeat}
+  section,header{padding:52px 48px}
+  h2{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.1;letter-spacing:-.01em;margin-bottom:26px}
+
+  /* top spacer + decorations */
+  .page{position:relative;z-index:1;background:transparent}
+  .spacer{height:120px}
+  .deco{position:fixed;pointer-events:none;z-index:0;opacity:.95}
+  .deco.r{right:-150px;top:14vh;width:420px;opacity:.9}
+  .deco.l{left:-40px;bottom:8vh;width:340px;opacity:.9}
+  .deco .spin{transform-origin:210px 210px;animation:spin 90s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .glow{position:fixed;pointer-events:none;z-index:0;width:520px;height:520px;border-radius:50%;filter:blur(110px);opacity:.14}
+  .glow.a{background:#6d7cff;top:-160px;left:-120px}
+  .glow.b{background:#5fd6a8;bottom:-200px;right:-140px}
+  .spacer.end::after,.spacer.end::before{display:none}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(2deg)}}
+  @media(max-width:1250px){.deco{display:none}}
+  @media(prefers-reduced-motion:reduce){.deco{animation:none}}
+
+  /* hero */
+  .hero-top{display:flex;gap:20px;align-items:center;margin-bottom:24px}
+  .avatar{width:92px;height:92px;border-radius:20px;border:1px solid var(--line);padding:4px;background:var(--card);flex:none}
+  .avatar>*{width:100%;height:100%;border-radius:16px;object-fit:cover;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#1c2a55,#3b1d5e);font-family:var(--serif);font-size:36px}
+  /* black & white photo with a purple → green duotone */
+  .avatar .duo{background:linear-gradient(135deg,#8b5cf6,#34d399);overflow:hidden;isolation:isolate;color:#fff}
+  .avatar .duo img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.15) brightness(1.05);mix-blend-mode:multiply}
+  h1{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1.05;letter-spacing:-.015em}
+  .tag{font-family:var(--serif);color:var(--soft);font-size:20px;margin-top:4px}
+  .edu{display:inline-flex;align-items:center;gap:8px;margin-left:auto;flex:none;white-space:nowrap;padding:6px 14px 6px 12px;border:1px solid var(--line);background:var(--chip);border-radius:999px;font-size:13.5px;font-weight:500;color:var(--fg)}
+  .edu svg.i{width:16px;height:16px;color:var(--accent)}
+  .lead{color:var(--soft);font-size:17px;line-height:1.75;margin-bottom:18px;max-width:720px}
+  .lead b{color:var(--fg);font-weight:500;border-bottom:1px solid #4a4a55}
+  .points{list-style:none;margin-bottom:22px;color:var(--soft);font-size:16px}
+  .points li::before{content:"✦";color:var(--muted);margin-right:10px;font-size:12px}
+  .points b{color:var(--fg);font-weight:500}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);
+    color:var(--fg);border-radius:9px;padding:6px 14px;font-size:14.5px;font-weight:500;transition:.15s}
+  .btn:hover{border-color:#44444d;background:#16161a}
+  .socials-label{color:var(--soft);font-size:15px;margin:26px 0 10px}
+  .socials-label b{color:var(--fg);font-weight:500}
+  .row-btns{display:flex;flex-wrap:wrap;gap:8px}
+
+  /* social logo buttons: brand colour, darkens on hover */
+  .btn.soc{width:46px;height:46px;padding:0;justify-content:center;border-radius:12px}
+  .btn.soc svg{width:22px;height:22px;display:block;transition:filter .18s ease}
+  .btn.soc:hover svg{filter:brightness(.55)}
+
+  /* skills */
+  .group{margin-bottom:24px}
+  .group:last-child{margin-bottom:0}
+  .group small{display:block;color:var(--muted);font-size:12.5px;letter-spacing:.09em;text-transform:uppercase;margin-bottom:10px}
+  .skills{display:flex;flex-wrap:wrap;gap:10px}
+  .skill{display:inline-flex;align-items:center;gap:8px;background:var(--chip);border:1px solid var(--line);
+    border-radius:10px;padding:7px 13px;font-size:15px;font-weight:500}
+  .skill img{width:18px;height:18px;object-fit:contain}
+  .skill .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+
+  /* experience */
+  .exp-top{display:flex;gap:16px;align-items:center}
+  .logo{width:48px;height:48px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+  .logo svg{width:24px;height:24px}
+  svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tool{display:inline-flex;align-items:center;gap:7px;background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13.5px;color:var(--soft)}
+  .tool img,.tool svg.i{width:15px;height:15px}
+  .exp-body{flex:1;min-width:0}
+  .exp-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+  .exp-head b{font-size:18px;font-weight:600}
+  .exp-role{color:var(--soft);font-size:15.5px}
+  .when{color:var(--muted);font-size:14px}
+  .exp ul,.lead-item ul{margin:18px 0 0 20px;color:var(--soft);font-size:15.5px}
+  .exp li,.lead-item li{margin-bottom:6px}
+  .exp li::marker,.lead-item li::marker{color:var(--muted)}
+
+  /* leadership */
+  .lead-item{padding:26px 0;border-top:2px dotted var(--dot)}
+  .lead-item:first-of-type{border-top:0;padding-top:0}
+  .lead-item:last-child{padding-bottom:0}
+
+  /* projects: one per row, roomy */
+  .proj{display:grid;grid-template-columns:250px 1fr;gap:32px;align-items:center;padding:34px 0;border-top:2px dotted var(--dot)}
+  .proj:first-of-type{border-top:0;padding-top:0}
+  .proj:last-child{padding-bottom:0}
+  .proj .left{display:flex;flex-direction:column;gap:14px}
+  .proj .row-btns{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+  .proj .btn{padding:6px 8px;font-size:13.5px;justify-content:center}
+  .cover{aspect-ratio:4/3;border-radius:16px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:28px;text-align:center;padding:16px;position:relative;overflow:hidden}
+  .proj h3{font-size:19px;font-weight:600;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .status{font-family:var(--sans);color:var(--green);font-size:13px;font-weight:400;letter-spacing:0}
+  .proj p{color:var(--soft);font-size:15.5px;margin:10px 0 16px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px 8px}
+  .chips .tool{padding:5px 11px;font-size:14px}
+  .chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 11px;font-size:13px;color:var(--soft)}
+
+  /* cp */
+  .cp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+  .cp-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:block}
+  .cp-card .plat{color:var(--soft);font-size:14.5px;display:flex;justify-content:space-between}
+  .cp-card .big{font-family:var(--serif);font-size:46px;line-height:1.1;margin:6px 0 0}
+  .cp-card .rank{display:block;font-size:13px;color:var(--accent);margin-bottom:10px}
+  .cp-card .det{color:var(--soft);font-size:14.5px;line-height:1.5}
+  .pnote{color:var(--soft);font-size:15.5px}
+
+  /* achievements: ledger style */
+  .ach{display:grid;grid-template-columns:170px 1fr auto;gap:20px;align-items:center;padding:18px 0;border-top:2px dotted var(--dot)}
+  .ach:first-of-type{border-top:0;padding-top:0}
+  .ach .m{font-family:var(--serif);font-size:30px;line-height:1.1}
+  .ach .m small{display:block;font-family:var(--sans);font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+  .ach b{font-size:16.5px;font-weight:600;display:block}
+  .ach p{color:var(--soft);font-size:15px}
+  .ach .y{color:var(--muted);font-size:13.5px}
+
+  /* personal */
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:20px}
+  .pcard:last-child{margin-bottom:0}
+  .phead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .phead b{font-size:18px;font-weight:600}
+  .pr{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .pr .big{font-family:var(--serif);font-size:52px;line-height:1}
+  .pr .lbl{color:var(--soft);font-size:15px}
+  .chase{color:var(--accent);font-size:15px;margin-bottom:18px}
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .gallery .ph{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(135deg,#17171c,#1d1d24);
+    display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px}
+  .gallery img{width:100%;height:100%;object-fit:cover;display:block}
+  .ladder{margin:8px 0 18px}
+  .track{position:relative;height:10px;border-radius:99px;background:var(--chip);border:1px solid var(--line)}
+  .track .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#5fd6a8,#7c9cff)}
+  .track .mk{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);
+    background:#f4f4f5;border:2px solid #7c9cff;box-shadow:0 0 0 4px rgba(124,156,255,.18)}
+  .track .mk.last{width:18px;height:18px;border-width:3px;background:#fff;box-shadow:0 0 0 5px rgba(124,156,255,.28),0 0 16px rgba(124,156,255,.55)}
+  .track .goal{position:absolute;right:-1px;top:50%;width:14px;height:14px;border-radius:50%;transform:translateY(-50%);
+    background:var(--bg);border:2px dashed var(--accent)}
+  .ticks{position:relative;height:22px;margin-top:16px;color:var(--muted);font-size:13px}
+  .ticks .tk{position:absolute;transform:translateX(-50%)}
+  .ticks .tk.last{color:var(--fg);font-weight:500}
+  .ticks .tk.target{color:var(--accent);font-weight:500;transform:translateX(-100%)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .stat{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1}
+  .stat span{color:var(--muted);font-size:13px}
+
+  footer{padding:36px 48px 56px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+  footer b{display:block;font-family:var(--serif);font-weight:400;font-size:26px;color:var(--fg)}
+
+  @media(max-width:720px){
+    body{font-size:15.5px}
+    section,header{padding:38px 20px}
+    footer{padding:30px 20px 44px}
+    h1{font-size:36px}
+    .proj{grid-template-columns:1fr;gap:16px}
+    .cover{aspect-ratio:16/9}
+    .cp-grid{grid-template-columns:1fr}
+    .hero-top{flex-direction:column;align-items:flex-start}
+    .edu{margin-left:0}
+    .page::before,.page::after{display:none}
+    .spacer{height:56px}
+    .ach{grid-template-columns:1fr;gap:4px}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .ticks .tk[data-r="400"],.ticks .tk[data-r="1100"]{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="glow a"></div><div class="glow b"></div>
+<div class="page">
+  <div class="spacer"></div>
+  <header id="hero"></header>
+  <section id="skills"></section>
+  <section id="work"></section>
+  <section id="projects"></section>
+  <section id="cp"></section>
+  <section id="achievements"></section>
+  <section id="leadership"></section>
+  <section id="personal"></section>
+  <footer id="footer"></footer>
+  <div class="spacer end"></div>
+</div>
+
+<script>
+/* =====================================================
+   EDIT ONLY THIS BLOCK — everything else renders from it
+   ===================================================== */
+const DATA = {
+  name: "Akshat Pandey",
+  tagline: "full stack · problem solving · ml",
+  edu: "B.Tech CSE '27",
+  photo: "pfp.png",   // put your photo next to this file as pfp.png, or paste an image URL
+  bio: "<b>full stack developer</b> who loves <b>data structures & algorithms</b>, <b>machine learning</b>, and <b>competitive programming</b>. previously worked as an <b>SDE intern</b> at myCBSEguide. have deployed projects with 500+ users across tech stacks.",
+  points: [
+  ],
+  links: [
+    ["LinkedIn", "https://www.linkedin.com/in/akshatpandey2006/"],
+    ["GitHub", "https://github.com/AkshatPandey2006"],
+    ["Instagram", "https://www.instagram.com/akshat_pandey_26/"],
+    ["Twitter", "https://x.com/AkshatPandeyIND"],
+    ["Email", "mailto:akshat2006pandey@gmail.com"]
+  ],
+
+  skills: [
+    ["Core skills", [["Data Structures",null,"tree"],["Algorithms",null,"algo"],["Machine Learning",null,"ml"],["System Design",null,"layers"]]],
+    ["Programming", [["C++","cplusplus"],["Java","java"],["Python","python"],["JavaScript","javascript"]]],
+    ["Web development", [["React","react"],["Node.js","nodejs"],["Express","express"],["Tailwind CSS","tailwindcss"],["Bootstrap","bootstrap"]]],
+    ["Databases", [["MongoDB","mongodb"],["SQL","mysql","db"]]],
+    ["CS fundamentals", [["Operating Systems",null,"cpu"],["OOP",null,"cube"],["DBMS",null,"db"],["Computer Networks",null,"globe"]]]
+  ],
+
+  work: [
+    { role: "myCBSEguide", org: "SDE Intern", type: "Internship", place: "Noida, Uttar Pradesh · On-site", when: "Jun '26 – Nov '26",
+      img: "mcg.png",
+      points: ["Made PYQs chapter and topic tagging workflow 50% faster by developing an internal tool using Python, Django, Pydantic and LLM integration.",
+               "Worked on multiple new features. Wrote test cases for multiple new functions and revamped the UI/UX of the test generator tool, Examin8."],
+      tools: [["Python","python"],["TypeScript","typescript"],["Angular","angular"],["Node.js","nodejs"],["SQL","mysql","db"],["Docker","docker"],["Tailwind CSS","tailwindcss"],["Celery","celery"],["RabbitMQ","rabbitmq"],["Puppeteer","puppeteer"],["PHP","php"]] }
+  ],
+
+  leadership: [
+    { role: "Bennett University", org: "Placement Coordinator", place: "Greater Noida, UP", when: "May 2025 – Feb 2026", img: "ben.png",
+      points: ["Acted as a link between students and the placement cell. Volunteered for placement drive & did NOC verification work (so many calls, got banned on whatsapp)."] },
+    { role: "Google Developers Group", org: "DSA/CP Lead", place: "Noida, UP", when: "Sep 2024 – Aug 2025", img: "gdg.png",
+      points: ["Taught DSA to 40+ juniors by conducting ~12 offline weekly sessions. As a club we organised 5+ events with 500+ attendees across the tenure."] }
+  ],
+
+  projects: [
+    { name: "GetMock AI", img: "get.png", desc: "A personalised AI interviewer that also generates a feedback report. Built with React, Node.js, Groq SDK, Llama 3.1 and Whisper v3. Gained 300+ organic users in the first month.",
+      tech: [["JavaScript","javascript"],["React","react"],["Node.js","nodejs"],["Groq SDK",null,"bolt"],["Llama 3.1",null,"ml"],["Whisper v3",null,"mic"]],
+      links: [["Repo","https://github.com/AkshatPandey2006/GetMock-AI"],["Live","https://get-mock-ai.vercel.app/"],["Video","https://www.youtube.com/watch?v=v5XQAeYzch4"]] },
+    { name: "Collab Code", img: "col.png", desc: "A real-time collaborative code editor with remote code execution through the Piston API. 50+ users and 100+ sessions created organically in the first week.",
+      tech: [["React","react"],["Node.js","nodejs"],["Socket.IO","socketio"],["Piston API",null,"play"]],
+      links: [["Repo","https://github.com/AkshatPandey2006/Real-Code-Editor"],["Live","https://real-code-editor-4yx6.onrender.com/"],["Video","https://www.youtube.com/watch?v=6qu4UwdUtE0"]] },
+    { name: "Streamify", img: "str.png", desc: "A MERN social learning platform with real-time video and chat via Stream SDK, and TanStack Query for optimised state management. Surpassed 50 accounts.",
+      tech: [["MongoDB","mongodb"],["Express","express"],["React","react"],["Node.js","nodejs"],["Stream SDK",null,"video"],["TanStack Query",null,"layers"]],
+      links: [["Repo","https://github.com/AkshatPandey2006/Stream_Video_and_Chat?tab=readme-ov-file"],["Live","https://stream-video-and-chat.onrender.com/login"],["Video","https://www.youtube.com/watch?v=oExpLqHjnMk"]] }
+  ],
+
+  cp: [
+    { platform: "CodeChef", rating: "2000", rank: "5★ · Peak rating", url: "https://www.codechef.com/users/akshat_codes1",
+      detail: "India top 0.7%" },
+    { platform: "Codeforces", rating: "1624", rank: "Expert · Peak rating", url: "https://codeforces.com/profile/akshat_can_code",
+      detail: "Best global rank 598" },
+    { platform: "LeetCode", rating: "1988", rank: "Knight · Peak rating", url: "https://leetcode.com/u/Good_Coder_3/",
+      detail: "Global top 2.6%" }
+  ],
+  cpExtra: "Also: Meta Hacker Cup, global rank 2238 in Round 2 and 3719 in Round 1.",
+
+  achievements: [
+    { metric: "AIR 1443", label: "ICPC Prelims", title: "ICPC Prelims 2025", desc: "Institute topper, solved 3 problems.", year: "2025" },
+    { metric: "Top 3%", label: "National pool", title: "Amazon ML Summer School", desc: "Selected from the national applicant pool.", year: "2025" },
+    { metric: "Rank 4", label: "of 640 teams", title: "Internal SIH Hackathon", desc: "Bennett University internal round.", year: "2025" },
+    { metric: "Rank 11", label: "of 6,399", title: "Code Clash June '25", desc: "DSA problems on Unstop.", year: "2025" },
+    { metric: "Rank 23", label: "of 1,469", title: "Code Carnage '25", desc: "DSA and CS fundamentals on GFG.", year: "2025" },
+    { metric: "8 podiums", label: "Intra-college", title: "Tech competitions", desc: "4× Rank 2, 2× Rank 3, 2× Rank 4.", year: "2023–25" }
+  ],
+
+  personal: {
+    strava: {
+      url: "https://www.strava.com/athletes/2047829460",
+      pr: "30:49 mins", prLabel: "5km PR", chasing: "Chasing sub-30",
+      // photos sit next to this file as s1.png … s4.png
+      photos: ["s1.png", "s2.png", "s3.png", "s4.png"]
+    },
+    chess: {
+      url: "https://www.chess.com/member/akshat_1232",
+      beatenList: [250, 400, 700, 1000, 1100, 1300], target: 1500
+    }
+  }
+};
+
+/* ================= RENDER ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ext = (l,u) => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`;
+
+/* social logos: brand colour, darken on hover (see .btn.soc in the CSS) */
+const SOCIALS = {
+  linkedin: { color:"#2d8ddb", fill:true,
+    d:'<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>' },
+  github: { color:"#f4f4f5", fill:true,
+    d:'<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>' },
+  instagram: { color:"#e4405f", fill:false,
+    d:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>' },
+  twitter: { color:"#f4f4f5", fill:true,
+    d:'<path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>' },
+  email: { color:"#ea4335", fill:false,
+    d:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7.500 8.500 6 8.500-6"/>' }
+};
+const socialBtn = (l, u) => {
+  const s = SOCIALS[l.toLowerCase()];
+  if (!s) return ext(l, u);
+  const attrs = s.fill
+    ? 'fill="currentColor"'
+    : 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  const mail = u.startsWith("mailto:");
+  return `<a class="btn soc" href="${esc(u)}" ${mail ? "" : 'target="_blank" rel="noopener"'} aria-label="${esc(l)}" title="${esc(l)}"><svg viewBox="0 0 24 24" ${attrs} style="color:${s.color}" aria-hidden="true">${s.d}</svg></a>`;
+};
+
+const ICONS = {
+  tree:'<circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><path d="M12 7v4M12 11H6v6M12 11h6v6"/>',
+  algo:'<path d="M4 7h10M4 12h16M4 17h7"/><path d="m16 15 3 2-3 2"/>',
+  ml:'<path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.500 9.500l4.700-1.800z"/><path d="M19 15l.8 2.2 2.200.8-2.200.8L19 21l-.8-2.200-2.200-.8 2.200-.8z"/>',
+  layers:'<path d="M12 3 3 8l9 5 9-5z"/><path d="m3 13 9 5 9-5"/>',
+  cpu:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+  cube:'<path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/>',
+  db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.700 3.600 3 8 3s8-1.300 8-3V5M4 11v6c0 1.700 3.600 3 8 3s8-1.300 8-3v-6"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+  cap:'<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.500V16c0 1.500 3 3 6 3s6-1.500 6-3v-4.500M22 9v6"/>',
+  uni:'<path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/>',
+  code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>',
+  bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  play:'<circle cx="12" cy="12" r="9"/><path d="m10 8.500 6 3.500-6 3.500z"/>'
+};
+const TINT = {tree:"#60a5fa", algo:"#f59e0b", ml:"#c084fc", layers:"#2dd4bf", cpu:"#f87171", cube:"#fb923c", db:"#4ade80", globe:"#38bdf8", code:"#9ca3af", mic:"#f472b6", video:"#fb7185", bolt:"#facc15", play:"#34d399"};
+const svg = (k, tint) => `<svg class="i"${tint ? ` style="color:${TINT[k] || TINT.code}"` : ""} viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ICONS.code}</svg>`;
+// devicon logo with an inline-icon fallback (used if the CDN is unreachable)
+const logoImg = (dev, fb) => dev
+  ? `<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${dev}/${dev}-original.svg" alt="" onerror="this.outerHTML=this.dataset.fb" data-fb="${esc(svg(fb || "code", true))}">`
+  : svg(fb || "code", true);
+const statGrid = a => `<div class="stats">${a.map(([v,l]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>`;
+const section = (id, title, body, note) => { $(id).innerHTML = `<h2>${title}</h2>${note ? `<p class="sub-note">${note}</p>` : ""}${body}`; };
+
+const initials = DATA.name.split(" ").map(w => w[0]).join("");
+$("hero").innerHTML = `
+  <div class="hero-top">
+    <div class="avatar"><div class="duo"><img id="photo" src="${esc(DATA.photo)}" alt="${esc(DATA.name)}"></div></div>
+    <div><h1>Hi, I'm ${esc(DATA.name)}</h1><div class="tag">${esc(DATA.tagline)}</div></div>
+    <div class="edu">${svg("cap")}${esc(DATA.edu)}</div>
+  </div>
+  <p class="lead">${DATA.bio}</p>
+  <ul class="points">${DATA.points.map(p => `<li>${p}</li>`).join("")}</ul>
+  <div class="socials-label">Here are my <b>socials</b></div>
+  <div class="row-btns">${DATA.links.map(([l,u]) => socialBtn(l,u)).join("")}</div>`;
+$("photo").onerror = e => { e.target.outerHTML = `<div>${esc(initials)}</div>`; };
+
+section("work", "Real World", DATA.work.map(w => `
+  <div class="exp">
+    <div class="exp-top">
+     <div class="logo" style="background:var(--chip);overflow:hidden"><img src="${esc(w.img)}" alt="${esc(w.org)}" style="width:100%;height:100%;object-fit:contain;border-radius:8px;filter:saturate(.85) brightness(.92)"></div>
+      <div class="exp-body">
+        <div class="exp-head"><div><b>${esc(w.org)}</b> <span class="exp-role">· ${esc(w.role)}</span></div><span class="when">${esc(w.when)}</span></div>
+        <div class="when">${esc(w.place)}</div>
+      </div>
+    </div>
+    <ul>${w.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+    <div class="tools">${w.tools.map(([n, d, f]) => `<span class="tool">${logoImg(d, f)}${esc(n)}</span>`).join("")}</div>
+  </div>`).join(""));
+
+section("skills", "Core Competency", DATA.skills.map(([g, a]) => `
+  <div class="group ${g.startsWith("Core") ? "core" : ""}"><small>${esc(g)}</small><div class="skills">${a.map(([n, d, f]) =>
+    `<span class="skill">${logoImg(d, f)}${esc(n)}</span>`).join("")}</div></div>`).join(""));
+
+section("leadership", "People & Leadership", DATA.leadership.map(w => `
+  <div class="lead-item">
+    <div class="exp-top">
+      <div class="logo" style="background:var(--chip);overflow:hidden"><img src="${esc(w.img)}" alt="${esc(w.org)}" style="width:100%;height:100%;object-fit:contain;border-radius:8px;filter:saturate(.85) brightness(.92)"></div>
+      <div class="exp-body">
+        <div class="exp-head"><div><b>${esc(w.org)}</b> <span class="exp-role">· ${esc(w.role)}</span></div><span class="when">${esc(w.when)}</span></div>
+        <div class="when">${esc(w.place)}</div>
+      </div>
+    </div>
+    <ul>${w.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+  </div>`).join(""));
+
+section("projects", "My Work", DATA.projects.map(p => `
+  <article class="proj">
+    <div class="left">
+      <div class="cover" style="padding:0"><img src="${esc(p.img)}" alt="${esc(p.name)}" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+      <div class="row-btns">${p.links.map(([l,u]) => ext(l,u)).join("")}</div>
+    </div>
+    <div>
+      <h3>${esc(p.name)} <span class="status">● Completed</span></h3>
+      <p>${esc(p.desc)}</p>
+      <div class="chips">${p.tech.map(([n, d, f]) => `<span class="tool">${logoImg(d, f)}${esc(n)}</span>`).join("")}</div>
+    </div>
+  </article>`).join(""));
+
+section("cp", "Problem Solving", `
+  <div class="cp-grid">${DATA.cp.map(c => `
+    <div class="cp-card">
+      <div class="plat"><span>${esc(c.platform)}</span></div>
+      <div class="big">${esc(c.rating)}</div>
+      <div class="rank">${esc(c.rank)}</div>
+      <div class="det">${esc(c.detail)}</div>
+    </div>`).join("")}</div>
+  <p class="pnote">${esc(DATA.cpExtra)}</p>`);
+
+section("achievements", "Little Things", DATA.achievements.map(a => `
+  <div class="ach">
+    <div class="m">${esc(a.metric)}<small>${esc(a.label)}</small></div>
+    <div><b>${esc(a.title)}</b><p>${esc(a.desc)}</p></div>
+    <div class="y">${esc(a.year)}</div>
+  </div>`).join(""));
+
+const P = DATA.personal;
+section("personal", "Personal", `
+  <div class="pcard">
+    <div class="phead"><b>🏃 Strava</b>${ext("Follow", P.strava.url)}</div>
+    <div class="pr"><span class="big">${esc(P.strava.pr)}</span><span class="lbl">${esc(P.strava.prLabel)}</span></div>
+    <div class="chase">${esc(P.strava.chasing)}</div>
+    <div class="gallery">${P.strava.photos.map(src => `<div class="ph"><img src="${esc(src)}" alt="Run photo" onerror="this.remove()"></div>`).join("")}</div>
+  </div>
+  <div class="pcard">
+    <div class="phead"><b>♟️ Chess</b>${ext("Play me", P.chess.url)}</div>
+    <div class="pr"><span class="big">${P.chess.beatenList.at(-1)}</span><span class="lbl">rated bot beaten</span></div>
+    <div class="chase">${P.chess.target} target next</div>
+    <div class="ladder">
+      <div class="track">
+        <div class="fill" style="width:${P.chess.beatenList.at(-1) / P.chess.target * 100}%"></div>
+        ${P.chess.beatenList.map((r, i, a) => `<span class="mk${i === a.length - 1 ? " last" : ""}" style="left:${r / P.chess.target * 100}%"></span>`).join("")}
+        <span class="goal"></span>
+      </div>
+      <div class="ticks">
+        ${P.chess.beatenList.map((r, i, a) => `<span class="tk${i === a.length - 1 ? " last" : ""}" data-r="${r}" style="left:${r / P.chess.target * 100}%">${r}</span>`).join("")}
+        <span class="tk target" style="left:100%">${P.chess.target}</span>
+      </div>
+    </div>
+  </div>`);
+
+$("footer").innerHTML = `<div><b>${esc(DATA.name)}</b>full stack · problem solving · ml</div>
+  <div>© ${new Date().getFullYear()} ${esc(DATA.name)}</div>`;
+document.title = DATA.name + " — Portfolio";
+</script>
+</body>
+</html>
