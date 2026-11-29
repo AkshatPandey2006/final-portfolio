@@ -136,6 +136,12 @@
     display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:56px;color:var(--muted)}
   .photo img{width:100%;height:100%;object-fit:cover;display:block}
 
+  /* views */
+  .views{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:var(--muted);font-size:13.5px}
+  .views[hidden]{display:none}
+  .views svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .views b{color:var(--fg);font-weight:500;font-variant-numeric:tabular-nums}
+
   /* skills */
   .skrow{display:grid;grid-template-columns:190px 1fr;gap:24px;padding:22px 0;border-top:2px dotted var(--dot)}
   .skrow:first-of-type{border-top:0;padding-top:0}
@@ -434,6 +440,10 @@ $("hero").innerHTML = `
       <h1>${esc(DATA.name)}</h1>
       <p class="lead">${DATA.bio}</p>
       <div class="actions">${DATA.links.map(([l,u]) => socialBtn(l,u)).join("")}</div>
+      <div class="views" id="views" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span><b id="viewCount">0</b> views</span>
+      </div>
     </div>
     <div class="photo"><img id="photo" src="${esc(DATA.photo)}" alt="${esc(DATA.name)}"></div>
   </div>`;
@@ -577,6 +587,30 @@ window.addEventListener("pointermove", e => {
 }, { passive: true });
 document.documentElement.addEventListener("mouseleave", () => glow.classList.remove("on"));
 
+/* ================= VIEW COUNTER ================= */
+(async () => {
+  const NS = "akshatpandey2006-portfolio", KEY = "visits";
+  const num = $("viewCount"), box = $("views");
+  box.hidden = false;
+  num.textContent = "…";
+
+  const providers = [
+    { url: `https://abacus.jasoncameron.dev/hit/${NS}/${KEY}`,     read: j => j.value },
+    { url: `https://api.counterapi.dev/v1/${NS}/${KEY}/up`,        read: j => j.count }
+  ];
+
+  for (const p of providers) {
+    try {
+      const res = await fetch(p.url);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const n = p.read(await res.json());
+      if (n == null) throw new Error("unexpected response");
+      num.textContent = Number(n).toLocaleString("en-IN");
+      return;
+    } catch (e) { console.warn("views counter failed:", p.url, e); }
+  }
+  num.textContent = "—";
+})();
 /* quiet fade-in, once per block */
 document.querySelectorAll(".bc, .cp-list, .skrow, .feat, h2").forEach(el => el.classList.add("reveal"));
 const revealIO = new IntersectionObserver((es, o) => es.forEach(e => {
