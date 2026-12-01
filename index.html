@@ -45,8 +45,6 @@
     --ph1:#17171c; --ph2:#1d1d24; --mk:#f4f4f5;
     --soc-hover:brightness(.55);
     --shim:rgba(255,255,255,.07);
-    --glow-core:rgba(175,195,255,.07); --glow-soft:rgba(124,156,255,.04);
-    --card-glow:rgba(150,175,255,.11);
     --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
     --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     --ease:cubic-bezier(.2,.7,.2,1);
@@ -61,8 +59,6 @@
     --ph1:#d4d6de; --ph2:#cacdd7; --mk:#f1f2f6;
     --soc-hover:opacity(.6);
     --shim:rgba(255,255,255,.55);
-    --glow-core:rgba(15,16,22,.10); --glow-soft:rgba(15,16,22,.05);
-    --card-glow:rgba(15,16,22,.08);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;overflow-x:hidden}
@@ -73,23 +69,7 @@
   a:focus-visible,button:focus-visible,.sk:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .4s ease,color .4s ease,border-color .4s ease,fill .4s ease!important}
 
-  /* cursor glow (page-wide; hidden while hovering a card) */
-  .glow{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:0;transition:opacity .4s ease;
-    background:
-      radial-gradient(160px circle at var(--mx,50%) var(--my,50%),var(--glow-core),transparent 70%),
-      radial-gradient(560px circle at var(--mx,50%) var(--my,50%),var(--glow-soft),transparent 65%)}
-  .glow.on{opacity:1}
-  @media(hover:none){.glow{display:none}}
-
-  /* per-card smudged glow: stays inside the card only */
   .bc,.cp-list,.feat{position:relative}
-  .bc::after,.cp-list::after,.feat::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
-    background:
-      radial-gradient(340px circle at var(--cx,50%) var(--cy,50%),var(--card-glow),transparent 72%),
-      radial-gradient(140px circle at var(--cx,50%) var(--cy,50%),var(--card-glow),transparent 80%);
-    opacity:0;transition:opacity .45s ease}
-  .bc.hot::after,.cp-list.hot::after,.feat.hot::after{opacity:1}
-  @media(hover:none){.bc::after,.cp-list::after,.feat::after{display:none}}
 
   .page{position:relative;max-width:900px;margin:0 auto;min-height:100vh}
   .page::before,.page::after{content:"";position:absolute;top:0;bottom:0;width:2px;
@@ -115,7 +95,6 @@
   nav#nav{position:fixed;top:0;left:0;right:0;height:48px;z-index:100;display:flex;align-items:center;justify-content:center;padding:0 12px;
     background:var(--nav-bg);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
     border-bottom:1px solid var(--nav-line)}
-  .progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;pointer-events:none;will-change:transform}
   nav#nav ul{list-style:none;display:flex;align-items:center;gap:2px;width:max-content;max-width:calc(100% - 170px);margin:0;overflow-x:auto;scrollbar-width:none}
   nav#nav ul::-webkit-scrollbar{display:none}
   nav#nav a{display:block;padding:0 12px;font-size:12px;line-height:48px;white-space:nowrap;color:var(--muted);transition:color .2s,opacity .15s}
@@ -189,7 +168,7 @@
   .views svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .views b{color:var(--fg);font-weight:500;font-variant-numeric:tabular-nums}
 
-  /* skills (plain logo + name, tooltip on hover) */
+  /* skills (plain logo + name) */
   .skrow{display:grid;grid-template-columns:190px 1fr;gap:24px;padding:22px 0;border-top:2px dotted var(--dot)}
   .skrow:first-of-type{border-top:0;padding-top:0}
   .skrow:last-child{padding-bottom:0}
@@ -201,10 +180,6 @@
   .sk:active{transform:scale(.96)}
   .sk img{width:19px;height:19px;object-fit:contain}
   .sk svg.i{width:19px;height:19px;color:var(--muted)}
-
-  #tip{position:fixed;left:0;top:0;z-index:140;max-width:240px;padding:7px 11px;border-radius:8px;background:var(--fg);color:var(--bg);
-    font-size:12.5px;line-height:1.4;font-weight:500;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
-  #tip.on{opacity:1;transform:none}
 
   svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
   .tools{display:flex;flex-wrap:wrap;gap:8px}
@@ -229,8 +204,15 @@
   .badge{display:inline-block;padding:2px 11px;border-radius:99px;border:1px solid var(--line2);font-size:12.5px;color:var(--soft)}
   .bul{margin:24px 0 0 20px;color:var(--soft);font-size:15.5px}
   .bul li{margin-bottom:8px;padding-left:4px}
+  .bul li b{color:var(--fg);font-weight:500}
   .bul li::marker{color:var(--muted)}
   .bc .tools{margin-top:24px;padding-top:22px;border-top:2px dotted var(--dot)}
+
+  /* impact stats strip (experience) */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+  .stat{background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .stat-n{font-family:var(--serif);font-size:36px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .stat-l{color:var(--muted);font-size:12.5px;margin-top:6px}
 
   /* projects */
   .bc-in.pj{padding:12px}
@@ -241,6 +223,7 @@
   .pj h3{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.05;letter-spacing:-.015em}
   .status{color:var(--muted);font-size:13px}
   .pj p{color:var(--soft);font-size:15.5px;margin:10px 0 16px;max-width:660px;white-space:pre-line}
+  .pj .pj-bul{margin:0 0 20px 20px;font-size:15px;max-width:680px}
   .pj-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:20px;border-top:2px dotted var(--dot)}
   .pj-btns .btn{height:40px;padding:0 18px;border-radius:11px}
 
@@ -345,6 +328,9 @@
     .bc-in.pj{padding:10px}
     .bc-meta{align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:6px 12px;width:100%}
     .bc-title{font-size:30px}
+    .stats{grid-template-columns:1fr 1fr 1fr;gap:8px}
+    .stat{padding:12px 12px}
+    .stat-n{font-size:28px}
     .pj h3{font-size:30px}
     .pj .cover{aspect-ratio:16/9}
     .pj-body{padding:20px 8px 8px}
@@ -404,9 +390,7 @@
 </style>
 </head>
 <body>
-<div class="glow" id="glow" aria-hidden="true"></div>
 <nav id="nav" aria-label="Sections">
-  <div class="progress" id="progress" aria-hidden="true"></div>
   <a class="brand" href="#hero" aria-label="Back to top">AP</a>
   <ul id="navlinks"></ul>
   <div class="nav-tools">
@@ -436,7 +420,6 @@
 <button class="to-top" id="toTop" type="button" aria-label="Back to top">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
-<div id="tip" role="tooltip"></div>
 
 <script>
 /* =====================================================
@@ -464,18 +447,16 @@ const DATA = {
     ["Fundamentals", [["Operating Systems",null,"cpu"],["OOP",null,"cube"],["DBMS",null,"db"],["Computer Networks",null,"globe"]]]
   ],
 
-  /* Tooltip text for skills. Skills that appear in your work/project tech lists get
-     "Used in ..." automatically. Add a custom line here to override or to cover the rest. */
-  skillNotes: {
-    "DSA": "Competitive programming · taught 40+ juniors at GDG",
-    "Machine Learning": "GetMock AI (Llama 3.1, Whisper) · Amazon ML Summer School"
-  },
-
   work: [
     { title: "SDE Intern", company: "myCBSEguide", badge: "Internship", when: "Jun '26 – Nov '26",
       img: "mcg.png",
-      points: ["Made PYQs chapter and topic tagging workflow 50% faster by developing an internal tool using Python, Django, Pydantic and LLM integration.",
-               "Worked on multiple new features. Wrote test cases for multiple new functions and revamped the UI/UX of the test generator tool, Examin8."],
+      stats: [["92", "PRs merged"], ["61K+", "lines added"], ["50K+", "lines removed"]],
+      points: ["Shipped **92 merged PRs** in 6 months across a production Django + Angular codebase, ramping up on a completely new stack (Python, Django, TypeScript, Angular, Docker, Celery, RabbitMQ) and contributing from week one.",
+               "Built an internal **Chapter & Topic Tagging tool for PYQs** (Python, Django, Pydantic, LLM integration), making the tagging workflow **50% faster**.",
+               "Built an **error log for Create Paper Step 2**, an internal tool that makes failures visible and debuggable instead of silent.",
+               "Shipped new features on **Examin8**: an AI chatbot for blueprint creation, editing blueprint details after creation, student details in generated PDFs, a new dark theme for the dashboard, and fixes across the app.",
+               "Led a **UI/UX revamp** of every page of app.examin8.com, the Examin8 and myCBSEguide landing pages, and the question paper PDF and invoice design.",
+               "Removed **50K+ lines** of legacy code while rebuilding screens, leaving a leaner codebase. Wrote test cases for new functions to keep releases safe."],
       tools: [["Python","python"],["Django","django:plain"],["TypeScript","typescript"],["Angular","angular"],["Node.js","nodejs"],["SQL","mysql","db"],["Docker","docker"],["Tailwind CSS","tailwindcss"],["Celery","celery"],["RabbitMQ","rabbitmq"],["Puppeteer","puppeteer"],["PHP","php"]] }
   ],
 
@@ -487,13 +468,25 @@ const DATA = {
   ],
 
   projects: [
-    { name: "GetMock AI", img: "get.png", desc: "A personalised AI interviewer that also generates a feedback report. Built with React, Node.js, Groq SDK, Llama 3.1 and Whisper v3. Gained 300+ organic users.",
-      tech: [["JavaScript","javascript"],["React","react"],["Node.js","nodejs"],["Groq SDK",null,"bolt"],["Llama 3.1",null,"ml"],["Whisper v3",null,"mic"]],
+    { name: "GetMock AI", img: "get.png", desc: "A personalised AI interviewer that grills you on your own resume, then hands you a hiring-committee style feedback report. Gained 300+ organic users.",
+      points: ["Parses your resume PDF and runs a **12-turn interview** (intro, experience, skills, achievements, system design) with questions specific to your projects.",
+               "Voice answers are transcribed with **Whisper large-v3** (95%+ accuracy), and **Llama 3.1 on Groq** keeps replies fast enough to feel like a real conversation.",
+               "Generates a structured **JSON verdict** with score metrics and specific areas to improve.",
+               "Built as a **serverless monorepo on Vercel**: frontend and API on one domain, no cold-start lag, no CORS setup. Zero-persistence by design."],
+      tech: [["JavaScript","javascript"],["React","react"],["Node.js","nodejs"],["Express","express"],["Groq SDK",null,"bolt"],["Llama 3.1",null,"ml"],["Whisper v3",null,"mic"],["Vercel","vercel"]],
       links: [["Repo","https://github.com/AkshatPandey2006/GetMock-AI"],["Live","https://get-mock-ai.vercel.app/"],["Video","https://www.youtube.com/watch?v=v5XQAeYzch4"]] },
-    { name: "Collab Code", img: "col.png", desc: "A real-time collaborative code editor with remote code execution through the Piston API. 50+ users and 100+ sessions created organically in the first week.",
-      tech: [["React","react"],["Node.js","nodejs"],["Socket.IO","socketio"],["Piston API",null,"play"]],
+    { name: "Collab Code", img: "col.png", desc: "A real-time collaborative code editor where multiple people write, edit and run code together. 50+ users and 100+ sessions created organically in the first week.",
+      points: ["Character-level sync over **Socket.IO** with **sub-30ms latency** between clients.",
+               "Sandboxed execution through the **Piston API** for JavaScript, Python, Java and C++.",
+               "**Monaco editor** (the VS Code engine) with syntax highlighting, a resizable editor/terminal/sidebar layout and live join/leave presence.",
+               "Zero-friction by design: no login, instant rooms, in-memory ephemeral sessions. Chose in-memory state over Redis and last-write-wins over CRDT/OT to keep it simple and fast."],
+      tech: [["React","react"],["Node.js","nodejs"],["Socket.IO","socketio"],["Monaco Editor",null,"code"],["Piston API",null,"play"]],
       links: [["Repo","https://github.com/AkshatPandey2006/Real-Code-Editor"],["Live","https://real-code-editor-4yx6.onrender.com/"],["Video","https://www.youtube.com/watch?v=6qu4UwdUtE0"]] },
-    { name: "Streamify", img: "str.png", desc: "A MERN social learning platform with real-time video and chat via Stream SDK, and TanStack Query for optimised state management. Surpassed 50 accounts.",
+    { name: "Streamify", img: "str.png", desc: "A full-stack MERN social platform that connects language learners and tutors through chat and video. Surpassed 50 accounts.",
+      points: ["Real-time **video meetings and chat** with the Stream SDK, including **screen sharing** during calls.",
+               "Full message management: **edit, delete, pin and react** to messages.",
+               "Friend requests to connect learners with tutors, with JWT-based auth on MongoDB.",
+               "Custom hooks with **TanStack Query** for clean data fetching and state, deployed on Render."],
       tech: [["MongoDB","mongodb"],["Express","express"],["React","react"],["Node.js","nodejs"],["Stream SDK",null,"video"],["TanStack Query",null,"layers"]],
       links: [["Repo","https://github.com/AkshatPandey2006/Stream_Video_and_Chat?tab=readme-ov-file"],["Live","https://stream-video-and-chat.onrender.com/login"],["Video","https://www.youtube.com/watch?v=oExpLqHjnMk"]] }
   ],
@@ -533,6 +526,8 @@ const DATA = {
 /* ================= RENDER ================= */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* escape, then turn **text** into bold */
+const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 const ext = (l,u,cls="") => `<a class="btn ${cls}" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`;
 const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -596,19 +591,6 @@ const logoImg = (dev, fb) => {
 };
 const section = (id, title, body) => { $(id).innerHTML = `<h2>${esc(title)}</h2>${body}`; };
 
-/* where each skill is used (built from your work + project tech lists) */
-const norm = s => String(s).toLowerCase().replace(/[^a-z0-9+#]/g, "");
-const USES = {};
-const addUse = (name, where) => { const k = norm(name); (USES[k] = USES[k] || []); if (!USES[k].includes(where)) USES[k].push(where); };
-DATA.work.forEach(w => (w.tools || []).forEach(([n]) => addUse(n, w.company)));
-DATA.projects.forEach(p => p.tech.forEach(([n]) => addUse(n, p.name)));
-const skillTip = n => {
-  const note = (DATA.skillNotes || {})[n];
-  if (note) return note;
-  const u = USES[norm(n)];
-  return u && u.length ? "Used in " + u.join(" · ") : "";
-};
-
 /* hero */
 const initials = DATA.name.split(" ").map(w => w[0]).join("");
 $("hero").innerHTML = `
@@ -627,12 +609,10 @@ $("hero").innerHTML = `
   </div>`;
 $("photo").onerror = e => { e.target.replaceWith(document.createTextNode(initials)); };
 
-/* skills */
+/* skills (no hover tooltips) */
 section("skills", "Skills", DATA.skills.map(([g, a]) => `
-  <div class="skrow"><small>${esc(g)}</small><div class="skl">${a.map(([n, d, f]) => {
-    const t = skillTip(n);
-    return `<span class="sk"${t ? ` data-tip="${esc(t)}" tabindex="0"` : ""}>${logoImg(d, f)}${esc(n)}</span>`;
-  }).join("")}</div></div>`).join(""));
+  <div class="skrow"><small>${esc(g)}</small><div class="skl">${a.map(([n, d, f]) =>
+    `<span class="sk">${logoImg(d, f)}${esc(n)}</span>`).join("")}</div></div>`).join(""));
 
 /* experience + leadership */
 const roleCard = w => `
@@ -645,7 +625,8 @@ const roleCard = w => `
       </div>
       <div class="bc-meta"><span class="badge">${esc(w.badge)}</span><span>${esc(w.when)}</span></div>
     </div>
-    <ul class="bul">${w.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+    ${w.stats ? `<div class="stats">${w.stats.map(([n, l]) => `<div class="stat"><div class="stat-n" data-count>${esc(n)}</div><div class="stat-l">${esc(l)}</div></div>`).join("")}</div>` : ""}
+    <ul class="bul">${w.points.map(p => `<li>${rich(p)}</li>`).join("")}</ul>
     ${w.tools ? `<div class="tools">${w.tools.map(([n, d, f]) => `<span class="tool">${logoImg(d, f)}${esc(n)}</span>`).join("")}</div>` : ""}
   </div></article>`;
 
@@ -659,6 +640,7 @@ section("projects", "Projects", DATA.projects.map(p => {
     <div class="pj-body">
       <div class="pj-head"><h3>${esc(p.name)}</h3><span class="status">Completed</span></div>
       <p>${esc(p.desc)}</p>
+      ${p.points ? `<ul class="bul pj-bul">${p.points.map(x => `<li>${rich(x)}</li>`).join("")}</ul>` : ""}
       <ul class="stack">${p.tech.map(([n, d, f]) => `<li>${logoImg(d, f)}${esc(n)}</li>`).join("")}</ul>
       <div class="pj-btns">${links.map(([l,u]) => ext(l, u, l === "Live" ? "prime" : "")).join("")}</div>
     </div>
@@ -776,14 +758,11 @@ navEl.querySelector(".brand").addEventListener("click", () => setMenu(false));
 matchMedia("(min-width:721px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
 window.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
-/* ================= SCROLL PROGRESS + BACK TO TOP ================= */
-const progress = $("progress"), toTop = $("toTop");
+/* ================= BACK TO TOP ================= */
+const toTop = $("toTop");
 let sRaf = 0;
 const onScroll = () => {
   sRaf = 0;
-  const h = document.documentElement.scrollHeight - innerHeight;
-  const p = h > 0 ? Math.min(1, Math.max(0, scrollY / h)) : 0;
-  progress.style.transform = `scaleX(${p})`;
   toTop.classList.toggle("show", scrollY > 700);
 };
 addEventListener("scroll", () => { if (!sRaf) sRaf = requestAnimationFrame(onScroll); }, { passive: true });
@@ -807,12 +786,7 @@ $("themeBtn").addEventListener("click", () => {
   setTimeout(() => root.classList.remove("theme-anim"), 450);
 });
 
-/* ================= CURSOR GLOW + CARD TILT =================
-   - Outside cards: soft page-wide glow follows the cursor.
-   - Over a card: page glow fades out, a smudged glow shows inside
-     that card only, and the card tilts/lifts very slightly.
-   ============================================================== */
-const glow = $("glow");
+/* ================= CARD TILT (no cursor glow) ================= */
 const CARD_SEL = ".bc, .cp-list, .feat";
 let gx = 0, gy = 0, gRaf = 0, hotCard = null, hasPointer = false;
 
@@ -824,7 +798,7 @@ const setHot = card => {
 };
 const tiltMax = c => c.classList.contains("feat") ? 2.5 : c.classList.contains("bc") ? 1.2 : 0;
 
-const updateGlow = target => {
+const updateHover = target => {
   let card = target && target.closest ? target.closest(CARD_SEL) : null;
   /* small hysteresis so a lifted/tilted card doesn't flicker at its edge */
   if (!card && hotCard) {
@@ -833,8 +807,6 @@ const updateGlow = target => {
   }
   if (card) {
     const r = card.getBoundingClientRect();
-    card.style.setProperty("--cx", (gx - r.left) + "px");
-    card.style.setProperty("--cy", (gy - r.top) + "px");
     const m = REDUCE ? 0 : tiltMax(card);
     if (m) {
       const px = Math.max(-.5, Math.min(.5, (gx - r.left) / r.width - .5));
@@ -843,12 +815,8 @@ const updateGlow = target => {
       card.style.setProperty("--rx", (-py * 2 * m).toFixed(2) + "deg");
     }
     setHot(card);
-    glow.classList.remove("on");
   } else {
     setHot(null);
-    glow.style.setProperty("--mx", gx + "px");
-    glow.style.setProperty("--my", gy + "px");
-    glow.classList.add("on");
   }
 };
 
@@ -857,51 +825,15 @@ window.addEventListener("pointermove", e => {
   hasPointer = true;
   gx = e.clientX; gy = e.clientY;
   const t = e.target;
-  if (!gRaf) gRaf = requestAnimationFrame(() => { gRaf = 0; updateGlow(t); });
+  if (!gRaf) gRaf = requestAnimationFrame(() => { gRaf = 0; updateHover(t); });
 }, { passive: true });
 
-/* keep the glow correct while scrolling with a still cursor */
 window.addEventListener("scroll", () => {
   if (!hasPointer || gRaf) return;
-  gRaf = requestAnimationFrame(() => { gRaf = 0; updateGlow(document.elementFromPoint(gx, gy)); });
+  gRaf = requestAnimationFrame(() => { gRaf = 0; updateHover(document.elementFromPoint(gx, gy)); });
 }, { passive: true });
 
-document.documentElement.addEventListener("mouseleave", () => {
-  glow.classList.remove("on");
-  setHot(null);
-});
-
-/* ================= SKILL TOOLTIP ================= */
-const tip = $("tip");
-let tipEl = null, tipT = 0;
-const showTip = el => {
-  tipEl = el;
-  tip.textContent = el.dataset.tip;
-  tip.classList.add("on");
-  const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
-  let x = r.left + r.width / 2 - w / 2;
-  x = Math.max(8, Math.min(x, innerWidth - w - 8));
-  let y = r.top - h - 10;
-  if (y < 56) y = r.bottom + 10;
-  tip.style.left = x + "px";
-  tip.style.top = y + "px";
-};
-const hideTip = () => { tipEl = null; tip.classList.remove("on"); };
-document.addEventListener("pointerover", e => {
-  const el = e.target.closest && e.target.closest("[data-tip]");
-  if (el) {
-    showTip(el);
-    if (e.pointerType === "touch") { clearTimeout(tipT); tipT = setTimeout(hideTip, 2600); }
-  } else if (tipEl) hideTip();
-});
-document.addEventListener("pointerout", e => {
-  if (e.pointerType === "touch") return;
-  const to = e.relatedTarget;
-  if (!to || !to.closest || !to.closest("[data-tip]")) hideTip();
-});
-document.addEventListener("focusin", e => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el) showTip(el); });
-document.addEventListener("focusout", hideTip);
-window.addEventListener("scroll", hideTip, { passive: true });
+document.documentElement.addEventListener("mouseleave", () => setHot(null));
 
 /* ================= COUNT-UP ================= */
 const parseCount = s => {
