@@ -195,15 +195,15 @@
   .views svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .views b{color:var(--fg);font-weight:500;font-variant-numeric:tabular-nums}
 
-  /* skills (chips with usage tooltip) */
+  /* skills (plain logo + name, tooltip on hover) */
   .skrow{display:grid;grid-template-columns:190px 1fr;gap:24px;padding:22px 0;border-top:2px dotted var(--dot)}
   .skrow:first-of-type{border-top:0;padding-top:0}
   .skrow:last-child{padding-bottom:0}
-  .skrow small{color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding-top:9px}
-  .skl{display:flex;flex-wrap:wrap;gap:10px}
-  .sk{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:500;padding:7px 13px;border:1px solid var(--line);border-radius:10px;background:var(--chip);
-    transition:transform .2s var(--ease),border-color .2s,background-color .2s}
-  .sk:hover{transform:translateY(-2px);border-color:var(--line2);background:var(--hover)}
+  .skrow small{color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding-top:5px}
+  .skl{display:flex;flex-wrap:wrap;gap:12px 26px;counter-reset:pt}
+  .sk{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:500;padding:2px 0;border:0;background:none;counter-increment:pt;
+    transition:transform .2s var(--ease),color .2s}
+  .sk:hover{transform:translateY(-2px);color:var(--accent)}
   .sk:active{transform:scale(.96)}
   .sk img{width:19px;height:19px;object-fit:contain}
   .sk svg.i{width:19px;height:19px;color:var(--muted)}
@@ -305,13 +305,10 @@
   footer{padding:48px 48px 56px}
   .cta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
   .cta h3{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1.05;letter-spacing:-.015em}
-  .secret-row{margin-top:36px;padding-top:30px;border-top:2px dotted var(--dot);display:flex;flex-direction:column;align-items:center;gap:14px}
-  .secret{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;border:1px dashed var(--line2);background:var(--card);color:var(--soft);
-    font:500 15px var(--sans);cursor:pointer;transition:color .2s,border-color .2s,background-color .2s,transform .15s var(--ease)}
-  .secret:hover{color:var(--fg);border-color:var(--accent);background:var(--hover)}
-  .secret:active{transform:scale(.97)}
-  .secret svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;color:var(--accent);animation:twirl 2.8s ease-in-out infinite}
-  @keyframes twirl{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
+  .secret-row{margin-top:32px;padding-top:24px;border-top:2px dotted var(--dot);display:flex;flex-direction:column;align-items:center;gap:6px}
+  .secret{border:0;background:none;padding:2px 10px;color:var(--muted);font:500 12px var(--sans);letter-spacing:.14em;opacity:.5;cursor:pointer;
+    transition:opacity .2s,color .2s}
+  .secret:hover{opacity:1;color:var(--accent)}
   .kbd-hint{color:var(--muted);font-size:12.5px}
   @media(hover:none){.kbd-hint{display:none}}
 
@@ -352,6 +349,13 @@
   @keyframes popin{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translateX(-50%)}}
   @media(hover:none){.exit-bp kbd{display:none}}
 
+  /* blueprint-only furniture (hidden in normal mode) */
+  .xh,.xv,.coord,.tblock,.sweep{display:none;position:fixed;pointer-events:none}
+  .sweep{top:0;bottom:0;left:0;width:2px;z-index:150;background:var(--accent);box-shadow:0 0 24px 6px rgba(143,227,255,.55),-120px 0 120px 20px rgba(143,227,255,.12);opacity:0}
+  .sweep.go{display:block;animation:sweep .95s cubic-bezier(.6,.05,.3,1) forwards}
+  @keyframes sweep{0%{left:0;opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
+  @keyframes plot{from{clip-path:inset(-14px 100% -4px -4px)}to{clip-path:inset(-14px -4px -4px -4px)}}
+
   /* one quiet fade-in per block */
   .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease),border-color .3s,background-color .3s}
   .reveal.in{opacity:1;transform:none}
@@ -363,7 +367,7 @@
   .feat.in.hot{--ty:-3px}
 
   /* =====================================================
-     BLUEPRINT MODE
+     BLUEPRINT MODE  (palette + drafting-sheet behaviour)
      ===================================================== */
   :root[data-mode="blueprint"]{
     color-scheme:dark;
@@ -375,6 +379,7 @@
     --ph1:#0e3c68; --ph2:#134a7e; --mk:#0b3157; --soc-hover:brightness(.7); --shim:rgba(255,255,255,.1);
     --glow-core:rgba(143,227,255,.10); --glow-soft:rgba(143,227,255,.05); --card-glow:rgba(143,227,255,.13);
     --serif:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --cm:linear-gradient(var(--accent),var(--accent));
     --grid:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.11) 1px,transparent 1px);
   }
   :root[data-mode="blueprint"] body,
@@ -382,9 +387,16 @@
   :root[data-mode="blueprint"] body::before{content:"SHEET 01 / 01  ·  SCALE 1:1  ·  REV. A";position:fixed;left:16px;bottom:14px;z-index:40;
     font:500 10px/1 var(--serif);letter-spacing:.16em;color:var(--muted);pointer-events:none}
   :root[data-mode="blueprint"] h2::before{content:"SEC. " counter(sec,decimal-leading-zero);display:block;margin-bottom:6px;font:500 11px/1 var(--serif);letter-spacing:.16em;color:var(--accent)}
+  /* section titles get a dimension line instead of the soft fade */
+  :root[data-mode="blueprint"] h2::after{height:7px;top:calc(100% - 2px);
+    background:
+      linear-gradient(var(--accent),var(--accent)) left center/1px 7px no-repeat,
+      linear-gradient(var(--accent),var(--accent)) right center/1px 7px no-repeat,
+      repeating-linear-gradient(90deg,var(--accent) 0 5px,transparent 5px 9px) center/100% 1px no-repeat;opacity:.55}
   :root[data-mode="blueprint"] :is(.bc,.feat)::before{content:"FIG. " counter(sec,decimal-leading-zero) "." counter(card);position:absolute;top:-8px;left:22px;z-index:3;
     padding:0 8px;background:var(--bg);color:var(--accent);font:500 10px/16px var(--serif);letter-spacing:.16em}
   :root[data-mode="blueprint"] h1{font-size:clamp(32px,7vw,54px);letter-spacing:-.04em}
+  :root[data-mode="blueprint"] h1::after{content:"◄ A-01 · PRIMARY ELEMENT";margin-left:16px;vertical-align:middle;font:500 10px var(--serif);letter-spacing:.16em;color:var(--accent);white-space:nowrap}
   :root[data-mode="blueprint"] .cp-big{font-size:clamp(40px,9vw,60px);letter-spacing:-.04em}
   :root[data-mode="blueprint"] .feat-m{font-size:clamp(32px,7.5vw,46px);letter-spacing:-.04em}
   :root[data-mode="blueprint"] .pr .big{font-size:clamp(38px,9vw,64px);letter-spacing:-.04em}
@@ -402,10 +414,41 @@
   :root[data-mode="blueprint"] svg.i{color:var(--fg)!important}
   :root[data-mode="blueprint"] :is(.photo img,.pj .cover img,.gallery img){filter:grayscale(1) contrast(1.1) brightness(.9)}
   :root[data-mode="blueprint"] :is(.photo,.pj .cover,.gallery .ph)::after{content:"";position:absolute;inset:0;pointer-events:none;background:#3a8be0;mix-blend-mode:color;opacity:.85}
-  :root[data-mode="blueprint"] .secret{border-style:solid;border-color:var(--fg);color:var(--fg)}
+  :root[data-mode="blueprint"] .secret{color:var(--fg)}
   :root[data-mode="blueprint"] #themeBtn{display:none}
   :root[data-mode="blueprint"] .exit-bp{display:inline-flex}
-  @media(min-width:721px){:root[data-mode="blueprint"] .nav-tools{display:none}}
+  :root[data-mode="blueprint"] .to-top{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+
+  /* drafting corner marks on every card */
+  :root[data-mode="blueprint"] :is(.bc-in,.feat){
+    background-image:var(--cm),var(--cm),var(--cm),var(--cm),var(--cm),var(--cm),var(--cm),var(--cm);
+    background-repeat:no-repeat;
+    background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%;
+    background-size:16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px}
+  /* cards are "plotted" onto the sheet left to right as they scroll in */
+  :root[data-mode="blueprint"] :is(.bc,.feat,.cp-list).in{animation:plot 1s var(--ease) both}
+  /* skills get part numbers */
+  :root[data-mode="blueprint"] .sk::before{content:counter(pt,decimal-leading-zero);align-self:flex-start;font:500 9px/1 var(--serif);letter-spacing:.08em;color:var(--accent)}
+  /* rating ladders become measuring rulers */
+  :root[data-mode="blueprint"] .band i{border-radius:0;height:10px;background-image:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 8px)}
+  :root[data-mode="blueprint"] .band u{border-radius:0;opacity:.9}
+  :root[data-mode="blueprint"] .band .dot{border-radius:0;transform:translate(-50%,-50%) rotate(45deg)}
+  :root[data-mode="blueprint"] .cp-rank::before{content:"⌀ "}
+
+  /* crosshair + live coordinates + title block (desktop pointers only) */
+  @media(hover:hover) and (min-width:721px){
+    :root[data-mode="blueprint"] body{cursor:crosshair}
+    :root[data-mode="blueprint"] :is(a,button,.sk){cursor:crosshair}
+    :root[data-mode="blueprint"] .xh{display:block;left:0;right:0;top:0;height:1px;z-index:45;background:rgba(143,227,255,.32);transform:translateY(var(--y,-10px))}
+    :root[data-mode="blueprint"] .xv{display:block;top:0;bottom:0;left:0;width:1px;z-index:45;background:rgba(143,227,255,.32);transform:translateX(var(--x,-10px))}
+    :root[data-mode="blueprint"] .coord{display:block;left:0;top:0;z-index:46;padding:2px 7px;background:var(--bg);border:1px solid var(--line);color:var(--accent);
+      font:500 10px/16px var(--serif);letter-spacing:.12em;white-space:nowrap;transform:translate(calc(var(--x,-200px) + 14px),calc(var(--y,-200px) + 14px))}
+    :root[data-mode="blueprint"] .tblock{display:grid;grid-template-columns:1fr 1fr;right:16px;bottom:14px;z-index:40;width:210px;border:1px solid var(--line2);background:var(--bg)}
+    .tblock div{padding:5px 8px;border:0 solid var(--line);font:500 11px/1.2 var(--serif);letter-spacing:.1em;color:var(--fg)}
+    .tblock div:nth-child(odd){border-right-width:1px}
+    .tblock div:nth-child(-n+2){border-bottom-width:1px}
+    .tblock small{display:block;font-size:8px;letter-spacing:.18em;color:var(--muted);margin-bottom:2px}
+  }
 
   @media(max-width:720px){
     body{font-size:15.5px}
@@ -415,6 +458,8 @@
     h2{position:static;padding:0;margin:0 0 28px;background:none}
     h2::after{display:none}
     :root[data-mode="blueprint"] h2{background-image:none;background-color:transparent}
+    :root[data-mode="blueprint"] h2::after{display:none}
+    :root[data-mode="blueprint"] h1::after{display:none}
     .hero{grid-template-columns:1fr;gap:28px}
     .photo{order:-1;width:112px;border-radius:18px;font-size:40px}
     h1{font-size:48px}
@@ -481,7 +526,8 @@
     .reveal{opacity:1;transform:none;transition:none}
     .bc.in.hot,.feat.in.hot{transform:none}
     img[data-fade]{filter:none;transform:none;transition:opacity .2s}
-    .skel::before,.secret svg,.exit-bp{animation:none}
+    .skel::before,.exit-bp,.sweep.go{animation:none}
+    :root[data-mode="blueprint"] :is(.bc,.feat,.cp-list).in{animation:none}
     .band u{transition:none}
     .cp-list .band .dot{transition:none}
   }
@@ -489,6 +535,16 @@
 </head>
 <body>
 <div class="glow" id="glow" aria-hidden="true"></div>
+<div class="xh" id="xh" aria-hidden="true"></div>
+<div class="xv" id="xv" aria-hidden="true"></div>
+<div class="coord" id="coord" aria-hidden="true">X 0000 · Y 0000</div>
+<div class="sweep" id="sweep" aria-hidden="true"></div>
+<div class="tblock" aria-hidden="true">
+  <div><small>PROJECT</small>PORTFOLIO</div>
+  <div><small>DRAWN BY</small>A. PANDEY</div>
+  <div><small>SHEET</small>01 / 01</div>
+  <div><small>REV</small>A</div>
+</div>
 <nav id="nav" aria-label="Sections">
   <div class="progress" id="progress" aria-hidden="true"></div>
   <a class="brand" href="#hero" aria-label="Back to top">AP</a>
@@ -596,11 +652,11 @@ const DATA = {
   /* scale = rating tiers for the ladder under each platform (bands are the tier start values) */
   cp: [
     { platform: "CodeChef", rating: "2000", rank: "5★ · Peak rating", detail: "India top 0.7%",
-      scale: { end: 2800, bands: [["2★",1400],["3★",1600],["4★",1800],["5★",2000],["6★",2200],["7★",2500]] } },
+      scale: { end: 2500, bands: [["2★",1400],["3★",1600],["4★",1800],["5★",2000],["6★",2200]] } },
     { platform: "Codeforces", rating: "1624", rank: "Expert · Peak rating", detail: "Best global rank 598",
-      scale: { end: 3000, bands: [["Newbie",0],["Pupil",1200],["Specialist",1400],["Expert",1600],["Cand. Master",1900],["Master",2100],["Grandmaster",2400]] } },
+      scale: { end: 2100, bands: [["Newbie",0],["Pupil",1200],["Specialist",1400],["Expert",1600],["Cand. Master",1900]] } },
     { platform: "LeetCode", rating: "1988", rank: "Knight · Peak rating", detail: "Global top 2.6%",
-      scale: { end: 2500, bands: [["Below Knight",1500],["Knight",1850],["Guardian",2150]] } }
+      scale: { end: 2150, bands: [["Below Knight",1500],["Knight",1850]] } }
   ],
 
   achievements: [
@@ -828,11 +884,8 @@ section("personal", "Personal", `
 $("footer").innerHTML = `
   <div class="cta"><h3>Let's build something.</h3>${emailBtn}</div>
   <div class="secret-row">
-    <button id="secretBtn" class="secret" type="button" aria-pressed="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/><circle cx="12" cy="12" r="2.2"/></svg>
-      <span id="secretLabel">You found the other side</span>
-    </button>
-    <p class="kbd-hint">Press <kbd>?</kbd> for keyboard shortcuts</p>
+    <p class="kbd-hint">Press <kbd>K</kbd> for keyboard shortcuts</p>
+    <button id="secretBtn" class="secret" type="button" aria-pressed="false" aria-label="The other side"><span id="secretLabel">??</span></button>
   </div>`;
 document.title = DATA.name + " — Portfolio";
 
@@ -918,20 +971,23 @@ const showToast = (msg, ms = 4200) => {
 };
 
 /* ================= BLUEPRINT MODE (the other side) ================= */
-const secretBtn = $("secretBtn"), secretLabel = $("secretLabel");
+const secretBtn = $("secretBtn"), sweepEl = $("sweep");
 const applyMode = (bp, { animate = false, toast = false } = {}) => {
   if (animate) root.classList.add("theme-anim");
   if (bp) root.setAttribute("data-mode", "blueprint"); else root.removeAttribute("data-mode");
   try { bp ? sessionStorage.setItem("mode", "blueprint") : sessionStorage.removeItem("mode"); } catch (e) {}
   secretBtn.setAttribute("aria-pressed", bp);
-  secretLabel.textContent = bp ? "Back to normal" : "You found the other side";
   syncMeta();
-  if (animate) setTimeout(() => root.classList.remove("theme-anim"), 500);
+  if (animate) {
+    setTimeout(() => root.classList.remove("theme-anim"), 500);
+    if (!REDUCE) { sweepEl.classList.remove("go"); void sweepEl.offsetWidth; sweepEl.classList.add("go"); }
+  }
   if (toast) showToast(bp
     ? "You found the other side. Press Esc or tap “Back to normal” anytime to return."
     : "Back to normal.", bp ? 4800 : 1800);
 };
 applyMode(isBp());
+sweepEl.addEventListener("animationend", () => sweepEl.classList.remove("go"));
 secretBtn.addEventListener("click", () => applyMode(!isBp(), { animate: true, toast: true }));
 $("exitBp").addEventListener("click", () => applyMode(false, { animate: true, toast: true }));
 
@@ -939,10 +995,19 @@ $("exitBp").addEventListener("click", () => applyMode(false, { animate: true, to
    - Outside cards: soft page-wide glow follows the cursor.
    - Over a card: page glow fades out, a smudged glow shows inside
      that card only, and the card tilts/lifts very slightly.
+   - Blueprint mode: crosshair lines + live X/Y readout follow the cursor.
    ============================================================== */
-const glow = $("glow");
+const glow = $("glow"), xh = $("xh"), xv = $("xv"), coord = $("coord");
 const CARD_SEL = ".bc, .cp-list, .feat";
 let gx = 0, gy = 0, gRaf = 0, hotCard = null, hasPointer = false;
+
+const pad4 = n => String(Math.max(0, Math.round(n))).padStart(4, "0");
+const xhair = () => {
+  const s = document.documentElement.style;
+  s.setProperty("--x", gx + "px");
+  s.setProperty("--y", gy + "px");
+  coord.textContent = "X " + pad4(gx) + " · Y " + pad4(gy + scrollY);
+};
 
 const clearTilt = c => { c.style.removeProperty("--rx"); c.style.removeProperty("--ry"); };
 const setHot = card => {
@@ -953,6 +1018,7 @@ const setHot = card => {
 const tiltMax = c => c.classList.contains("feat") ? 2.5 : c.classList.contains("bc") ? 1.2 : 0;
 
 const updateGlow = target => {
+  if (isBp()) xhair();
   let card = target && target.closest ? target.closest(CARD_SEL) : null;
   /* small hysteresis so a lifted/tilted card doesn't flicker at its edge */
   if (!card && hotCard) {
@@ -1069,7 +1135,7 @@ if (!REDUCE) {
 /* ================= KEYBOARD SHORTCUTS ================= */
 const help = $("help"), helpClose = $("helpClose");
 $("helpList").innerHTML = NAV.map(([, l], i) => `<li><kbd>${i + 1}</kbd><span>${l}</span></li>`).join("")
-  + `<li><kbd>T</kbd><span>Toggle theme</span></li><li><kbd>?</kbd><span>Show / hide shortcuts</span></li><li><kbd>Esc</kbd><span>Close</span></li>`;
+  + `<li><kbd>T</kbd><span>Toggle theme</span></li><li><kbd>K</kbd><span>Show / hide shortcuts</span></li><li><kbd>Esc</kbd><span>Close</span></li>`;
 let helpFrom = null;
 const openHelp = () => { helpFrom = document.activeElement; help.hidden = false; helpClose.focus(); };
 const closeHelp = () => { help.hidden = true; if (helpFrom && helpFrom.focus) helpFrom.focus(); };
@@ -1085,7 +1151,7 @@ window.addEventListener("keydown", e => {
     return;
   }
   if (e.ctrlKey || e.metaKey || e.altKey || typing(e.target)) return;
-  if (e.key === "?") { help.hidden ? openHelp() : closeHelp(); return; }
+  if (e.key.toLowerCase() === "k") { help.hidden ? openHelp() : closeHelp(); return; }
   if (!help.hidden) return;
   if (/^[1-8]$/.test(e.key)) {
     const id = NAV[+e.key - 1][0];
