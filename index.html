@@ -174,10 +174,7 @@
   .skrow:last-child{padding-bottom:0}
   .skrow small{color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding-top:5px}
   .skl{display:flex;flex-wrap:wrap;gap:12px 26px}
-  .sk{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:500;padding:2px 0;border:0;background:none;
-    transition:transform .2s var(--ease),color .2s}
-  .sk:hover{transform:translateY(-2px);color:var(--accent)}
-  .sk:active{transform:scale(.96)}
+  .sk{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:500;padding:2px 0;border:0;background:none}
   .sk img{width:19px;height:19px;object-fit:contain}
   .sk svg.i{width:19px;height:19px;color:var(--muted)}
 
@@ -473,7 +470,7 @@ const DATA = {
                "Voice answers are transcribed with **Whisper large-v3** (95%+ accuracy), and **Llama 3.1 on Groq** keeps replies fast enough to feel like a real conversation.",
                "Generates a structured **JSON verdict** with score metrics and specific areas to improve.",
                "Built as a **serverless monorepo on Vercel**: frontend and API on one domain, no cold-start lag, no CORS setup. Zero-persistence by design."],
-      tech: [["JavaScript","javascript"],["React","react"],["Node.js","nodejs"],["Express","express"],["Groq SDK",null,"bolt"],["Llama 3.1",null,"ml"],["Whisper v3",null,"mic"],["Vercel","vercel"]],
+      tech: [["JavaScript","javascript"],["React","react"],["Node.js","nodejs"],["Express","express"],["Groq SDK",null,"bolt"],["Llama 3.1",null,"ml"],["Whisper v3",null,"mic"]],
       links: [["Repo","https://github.com/AkshatPandey2006/GetMock-AI"],["Live","https://get-mock-ai.vercel.app/"],["Video","https://www.youtube.com/watch?v=v5XQAeYzch4"]] },
     { name: "Collab Code", img: "col.png", desc: "A real-time collaborative code editor where multiple people write, edit and run code together. 50+ users and 100+ sessions created organically in the first week.",
       points: ["Character-level sync over **Socket.IO** with **sub-30ms latency** between clients.",
