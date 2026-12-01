@@ -45,6 +45,7 @@
     --ph1:#17171c; --ph2:#1d1d24; --mk:#f4f4f5;
     --soc-hover:brightness(.55);
     --glow-core:rgba(175,195,255,.07); --glow-soft:rgba(124,156,255,.04);
+    --card-glow:rgba(150,175,255,.11);
     --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
     --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     --ease:cubic-bezier(.2,.7,.2,1);
@@ -59,6 +60,7 @@
     --ph1:#d4d6de; --ph2:#cacdd7; --mk:#f1f2f6;
     --soc-hover:opacity(.6);
     --glow-core:rgba(15,16,22,.10); --glow-soft:rgba(15,16,22,.05);
+    --card-glow:rgba(15,16,22,.08);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;overflow-x:hidden}
@@ -67,13 +69,23 @@
   ::selection{background:var(--accent);color:#fff}
   html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .4s ease,color .4s ease,border-color .4s ease,fill .4s ease!important}
 
-  /* cursor glow */
+  /* cursor glow (page-wide; hidden while hovering a card) */
   .glow{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:0;transition:opacity .4s ease;
     background:
       radial-gradient(160px circle at var(--mx,50%) var(--my,50%),var(--glow-core),transparent 70%),
       radial-gradient(560px circle at var(--mx,50%) var(--my,50%),var(--glow-soft),transparent 65%)}
   .glow.on{opacity:1}
   @media(hover:none){.glow{display:none}}
+
+  /* per-card smudged glow: stays inside the card only */
+  .bc,.cp-list,.feat{position:relative}
+  .bc::after,.cp-list::after,.feat::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+    background:
+      radial-gradient(340px circle at var(--cx,50%) var(--cy,50%),var(--card-glow),transparent 72%),
+      radial-gradient(140px circle at var(--cx,50%) var(--cy,50%),var(--card-glow),transparent 80%);
+    opacity:0;transition:opacity .45s ease}
+  .bc.hot::after,.cp-list.hot::after,.feat.hot::after{opacity:1}
+  @media(hover:none){.bc::after,.cp-list::after,.feat::after{display:none}}
 
   .page{position:relative;max-width:900px;margin:0 auto;min-height:100vh}
   .page::before,.page::after{content:"";position:absolute;top:0;bottom:0;width:2px;
@@ -169,7 +181,7 @@
   .tool{display:inline-flex;align-items:center;gap:7px;background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13.5px;color:var(--soft)}
   .tool img,.tool svg.i{width:15px;height:15px}
   .tool svg.i{color:var(--muted)}
-  :root[data-theme="dark"] img[src*="/express/"],:root[data-theme="dark"] img[src*="/socketio/"]{filter:invert(1)}
+  :root[data-theme="dark"] img[src*="/express/"],:root[data-theme="dark"] img[src*="/socketio/"],:root[data-theme="dark"] img[src*="/django/"]{filter:invert(1)}
   .chips{display:flex;flex-wrap:wrap;gap:6px 8px}
   .chips .tool{padding:5px 11px;font-size:14px}
 
@@ -376,7 +388,7 @@ const DATA = {
       img: "mcg.png",
       points: ["Made PYQs chapter and topic tagging workflow 50% faster by developing an internal tool using Python, Django, Pydantic and LLM integration.",
                "Worked on multiple new features. Wrote test cases for multiple new functions and revamped the UI/UX of the test generator tool, Examin8."],
-      tools: [["Python","python"],["TypeScript","typescript"],["Angular","angular"],["Node.js","nodejs"],["SQL","mysql","db"],["Docker","docker"],["Tailwind CSS","tailwindcss"],["Celery","celery"],["RabbitMQ","rabbitmq"],["Puppeteer","puppeteer"],["PHP","php"]] }
+      tools: [["Python","python"],["Django","django:plain"],["TypeScript","typescript"],["Angular","angular"],["Node.js","nodejs"],["SQL","mysql","db"],["Docker","docker"],["Tailwind CSS","tailwindcss"],["Celery","celery"],["RabbitMQ","rabbitmq"],["Puppeteer","puppeteer"],["PHP","php"]] }
   ],
 
   leadership: [
@@ -477,10 +489,18 @@ const ICONS = {
   bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
   play:'<circle cx="12" cy="12" r="9"/><path d="m10 8.500 6 3.500-6 3.500z"/>'
 };
-const svg = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ICONS.code}</svg>`;
-const logoImg = (dev, fb) => dev
-  ? `<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${dev}/${dev}-original.svg" alt="" onerror="this.outerHTML=this.dataset.fb" data-fb="${esc(svg(fb || "code"))}">`
-  : svg(fb || "code");
+/* colors for the stroke icons (mid-tones that read well in both themes) */
+const ICON_COLORS = {
+  tree:"#10b981", algo:"#06b6d4", ml:"#8b5cf6", layers:"#0ea5e9", cpu:"#f97316", cube:"#ec4899",
+  db:"#ca8a04", globe:"#14b8a6", code:"#64748b", mic:"#ef4444", video:"#3b82f6", bolt:"#f59e0b", play:"#22c55e"
+};
+const svg = k => `<svg class="i" viewBox="0 0 24 24" style="color:${ICON_COLORS[k] || ICON_COLORS.code}" aria-hidden="true">${ICONS[k] || ICONS.code}</svg>`;
+/* dev can be "name" (uses -original) or "name:variant" (e.g. "django:plain") */
+const logoImg = (dev, fb) => {
+  if (!dev) return svg(fb || "code");
+  const [n, v = "original"] = dev.split(":");
+  return `<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/${n}/${n}-${v}.svg" alt="" onerror="this.outerHTML=this.dataset.fb" data-fb="${esc(svg(fb || "code"))}">`;
+};
 const section = (id, title, body) => { $(id).innerHTML = `<h2>${esc(title)}</h2>${body}`; };
 
 /* hero */
@@ -634,20 +654,55 @@ $("themeBtn").addEventListener("click", () => {
   setTimeout(() => root.classList.remove("theme-anim"), 450);
 });
 
-/* ================= CURSOR GLOW ================= */
+/* ================= CURSOR GLOW ================= =================
+   - Outside cards: soft page-wide glow follows the cursor.
+   - Over a card: page glow fades out, and a smudged glow shows
+     inside that card only (clipped to the card's rounded shape).
+   ============================================================== */
 const glow = $("glow");
-let gx = 0, gy = 0, gRaf = 0;
-window.addEventListener("pointermove", e => {
-  if (e.pointerType === "touch") return;
-  gx = e.clientX; gy = e.clientY;
-  glow.classList.add("on");
-  if (!gRaf) gRaf = requestAnimationFrame(() => {
-    gRaf = 0;
+const CARD_SEL = ".bc, .cp-list, .feat";
+let gx = 0, gy = 0, gRaf = 0, hotCard = null, hasPointer = false;
+
+const setHot = card => {
+  if (hotCard && hotCard !== card) hotCard.classList.remove("hot");
+  hotCard = card;
+  if (card) card.classList.add("hot");
+};
+
+const updateGlow = target => {
+  const card = target && target.closest ? target.closest(CARD_SEL) : null;
+  if (card) {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--cx", (gx - r.left) + "px");
+    card.style.setProperty("--cy", (gy - r.top) + "px");
+    setHot(card);
+    glow.classList.remove("on");
+  } else {
+    setHot(null);
     glow.style.setProperty("--mx", gx + "px");
     glow.style.setProperty("--my", gy + "px");
-  });
+    glow.classList.add("on");
+  }
+};
+
+window.addEventListener("pointermove", e => {
+  if (e.pointerType === "touch") return;
+  hasPointer = true;
+  gx = e.clientX; gy = e.clientY;
+  const t = e.target;
+  if (!gRaf) gRaf = requestAnimationFrame(() => { gRaf = 0; updateGlow(t); });
 }, { passive: true });
-document.documentElement.addEventListener("mouseleave", () => glow.classList.remove("on"));
+
+/* keep the glow correct while scrolling with a still cursor */
+window.addEventListener("scroll", () => {
+  if (!hasPointer || gRaf) return;
+  gRaf = requestAnimationFrame(() => { gRaf = 0; updateGlow(document.elementFromPoint(gx, gy)); });
+}, { passive: true });
+
+document.documentElement.addEventListener("mouseleave", () => {
+  glow.classList.remove("on");
+  setHot(null);
+});
 
 /* ================= VIEW COUNTER ================= */
 (async () => {
