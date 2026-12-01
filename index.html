@@ -447,7 +447,6 @@ const DATA = {
   work: [
     { title: "SDE Intern", company: "myCBSEguide", badge: "Internship", when: "Jun '26 – Nov '26",
       img: "mcg.png",
-      stats: [["92", "PRs merged"], ["61K+", "lines added"], ["50K+", "lines removed"]],
       points: ["Shipped **92 merged PRs** in 6 months across a production Django + Angular codebase, ramping up on a completely new stack (Python, Django, TypeScript, Angular, Docker, Celery, RabbitMQ) and contributing from week one.",
                "Built an internal **Chapter & Topic Tagging tool for PYQs** (Python, Django, Pydantic, LLM integration), making the tagging workflow **50% faster**.",
                "Built an **error log for Create Paper Step 2**, an internal tool that makes failures visible and debuggable instead of silent.",
@@ -635,7 +634,7 @@ section("projects", "Projects", DATA.projects.map(p => {
   <article class="bc"><div class="bc-in pj">
     <div class="cover skel"><img data-fade loading="lazy" decoding="async" src="${esc(p.img)}" alt="${esc(p.name)}"></div>
     <div class="pj-body">
-      <div class="pj-head"><h3>${esc(p.name)}</h3><span class="status">Completed</span></div>
+      <div class="pj-head"><h3>${esc(p.name)}</h3></div>
       <p>${esc(p.desc)}</p>
       ${p.points ? `<ul class="bul pj-bul">${p.points.map(x => `<li>${rich(x)}</li>`).join("")}</ul>` : ""}
       <ul class="stack">${p.tech.map(([n, d, f]) => `<li>${logoImg(d, f)}${esc(n)}</li>`).join("")}</ul>
