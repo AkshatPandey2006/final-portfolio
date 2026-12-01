@@ -25,14 +25,12 @@
 
 <script>
 (function(){
-  var r = document.documentElement, t, mode;
+  var r = document.documentElement, t;
   try { t = localStorage.getItem("theme"); } catch (e) {}
-  try { mode = sessionStorage.getItem("mode"); } catch (e) {}
   if (t !== "light" && t !== "dark") t = "dark";
   r.setAttribute("data-theme", t);
-  if (mode === "blueprint") r.setAttribute("data-mode", "blueprint");
   var m = document.querySelector('meta[name="theme-color"]');
-  if (m) m.setAttribute("content", mode === "blueprint" ? "#0b3157" : (t === "light" ? "#e4e5ea" : "#0a0a0b"));
+  if (m) m.setAttribute("content", t === "light" ? "#e4e5ea" : "#0a0a0b");
 })();
 </script>
 
@@ -68,13 +66,12 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;overflow-x:hidden}
-  body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;counter-reset:sec}
+  body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
   a,button{-webkit-tap-highlight-color:transparent}
   a{color:inherit;text-decoration:none}
   ::selection{background:var(--accent);color:#fff}
   a:focus-visible,button:focus-visible,.sk:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
   html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .4s ease,color .4s ease,border-color .4s ease,fill .4s ease!important}
-  kbd{font:500 11.5px/1 var(--sans);padding:3px 7px;border-radius:6px;border:1px solid var(--line2);background:var(--chip);color:var(--soft)}
 
   /* cursor glow (page-wide; hidden while hovering a card) */
   .glow{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:0;transition:opacity .4s ease;
@@ -105,17 +102,14 @@
     background:radial-gradient(circle,var(--dot2) 2px,transparent 2.6px) left center/8px 8px no-repeat,
                radial-gradient(circle,var(--dot2) 2px,transparent 2.6px) right center/8px 8px no-repeat}
   section,header{padding:56px 48px}
-  section{counter-reset:card}
-  .bc,.feat{counter-increment:card}
-  section h2{counter-increment:sec}
+  .spacer{height:96px}
+  .spacer.end::after,.spacer.end::before{display:none}
+  section,header{scroll-margin-top:48px}
 
   /* sticky section titles (desktop) */
   h2{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.1;letter-spacing:-.01em;
     position:sticky;top:48px;z-index:5;background:var(--bg);padding:14px 0 10px;margin:-14px 0 18px}
   h2::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
-  .spacer{height:96px}
-  .spacer.end::after,.spacer.end::before{display:none}
-  section,header{scroll-margin-top:48px}
 
   /* nav */
   nav#nav{position:fixed;top:0;left:0;right:0;height:48px;z-index:100;display:flex;align-items:center;justify-content:center;padding:0 12px;
@@ -200,8 +194,8 @@
   .skrow:first-of-type{border-top:0;padding-top:0}
   .skrow:last-child{padding-bottom:0}
   .skrow small{color:var(--muted);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding-top:5px}
-  .skl{display:flex;flex-wrap:wrap;gap:12px 26px;counter-reset:pt}
-  .sk{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:500;padding:2px 0;border:0;background:none;counter-increment:pt;
+  .skl{display:flex;flex-wrap:wrap;gap:12px 26px}
+  .sk{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:500;padding:2px 0;border:0;background:none;
     transition:transform .2s var(--ease),color .2s}
   .sk:hover{transform:translateY(-2px);color:var(--accent)}
   .sk:active{transform:scale(.96)}
@@ -219,8 +213,6 @@
   .tool img,.tool svg.i{width:15px;height:15px}
   .tool svg.i{color:var(--muted)}
   :root[data-theme="dark"] img[src*="/express/"],:root[data-theme="dark"] img[src*="/socketio/"],:root[data-theme="dark"] img[src*="/django/"]{filter:invert(1)}
-  .chips{display:flex;flex-wrap:wrap;gap:6px 8px}
-  .chips .tool{padding:5px 11px;font-size:14px}
 
   /* cards */
   .bc{margin-bottom:24px;background:var(--card);border:1px solid var(--line);border-radius:22px;transition:border-color .3s}
@@ -249,8 +241,14 @@
   .pj h3{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.05;letter-spacing:-.015em}
   .status{color:var(--muted);font-size:13px}
   .pj p{color:var(--soft);font-size:15.5px;margin:10px 0 16px;max-width:660px;white-space:pre-line}
-  .pj-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .pj-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:20px;border-top:2px dotted var(--dot)}
   .pj-btns .btn{height:40px;padding:0 18px;border-radius:11px}
+
+  /* project tech stack: plain icon + text, clearly not buttons */
+  .stack{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none}
+  .stack li{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;color:var(--muted)}
+  .stack li img,.stack li svg.i{width:15px;height:15px;object-fit:contain}
+  .stack li svg.i{color:var(--muted)}
 
   /* problem solving + rating ladders */
   .cp-list{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
@@ -261,15 +259,20 @@
   .cp-big{font-family:var(--serif);font-size:76px;line-height:1;letter-spacing:-.02em;text-align:center;font-variant-numeric:tabular-nums}
   .cp-d{text-align:right;color:var(--soft);font-size:15px}
   .cp-scale{grid-column:1/-1}
-  .bands{display:flex;gap:4px}
-  .band{position:relative;flex:1;min-width:0}
-  .band i{display:block;height:8px;border-radius:99px;background:var(--chip);border:1px solid var(--line);overflow:hidden}
-  .band u{display:block;height:100%;width:0;background:var(--accent);border-radius:inherit;transition:width 1.2s var(--ease) .25s}
-  .cp-list.in .band u{width:var(--f)}
-  .band span{display:block;margin-top:8px;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .band.cur span{color:var(--accent);font-weight:500}
-  .band .dot{position:absolute;top:4px;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);background:var(--mk);border:3px solid var(--accent);opacity:0;transition:opacity .4s ease 1.2s}
-  .cp-list.in .band .dot{opacity:1}
+
+  /* one continuous bar: base segments + a single accent layer revealed left to right */
+  .bar{position:relative}
+  .segs{display:flex;gap:4px}
+  .segs i{flex:1;min-width:0;display:block;height:8px;border-radius:99px;background:var(--chip);border:1px solid var(--line)}
+  .segs.fillc{position:absolute;inset:0;pointer-events:none;clip-path:inset(0 100% 0 0);transition:clip-path 1.4s var(--ease) .25s}
+  .segs.fillc i{background:var(--accent);border-color:var(--accent)}
+  .cp-list.in .segs.fillc{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+  .bar .dot{position:absolute;top:50%;left:0;width:14px;height:14px;border-radius:50%;transform:translate(-50%,-50%);background:var(--mk);border:3px solid var(--accent);opacity:0;
+    transition:left 1.4s var(--ease) .25s,opacity .3s ease .25s}
+  .cp-list.in .bar .dot{left:var(--p);opacity:1}
+  .labels{display:flex;gap:4px;margin-top:8px}
+  .labels span{flex:1;min-width:0;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .labels span.cur{color:var(--accent);font-weight:500}
 
   /* achievements */
   .feats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -301,16 +304,10 @@
   .ticks .tk.last{color:var(--fg);font-weight:500}
   .ticks .tk.target{color:var(--accent);font-weight:500;transform:translateX(-100%)}
 
-  /* footer + secret door */
+  /* footer */
   footer{padding:48px 48px 56px}
   .cta{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
   .cta h3{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1.05;letter-spacing:-.015em}
-  .secret-row{margin-top:32px;padding-top:24px;border-top:2px dotted var(--dot);display:flex;flex-direction:column;align-items:center;gap:6px}
-  .secret{border:0;background:none;padding:2px 10px;color:var(--muted);font:500 12px var(--sans);letter-spacing:.14em;opacity:.5;cursor:pointer;
-    transition:opacity .2s,color .2s}
-  .secret:hover{opacity:1;color:var(--accent)}
-  .kbd-hint{color:var(--muted);font-size:12.5px}
-  @media(hover:none){.kbd-hint{display:none}}
 
   /* back to top */
   .to-top{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:90;width:46px;height:46px;border-radius:14px;border:1px solid var(--line2);
@@ -320,41 +317,6 @@
   .to-top:hover{background:var(--hover);border-color:var(--accent)}
   .to-top:active{transform:scale(.9)}
   .to-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
-  /* toast */
-  .toast{position:fixed;left:50%;top:64px;z-index:120;transform:translate(-50%,-12px);max-width:min(92vw,460px);padding:12px 18px;border-radius:12px;
-    background:var(--fg);color:var(--bg);font-size:14px;font-weight:500;line-height:1.45;text-align:center;opacity:0;pointer-events:none;
-    box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .35s,transform .35s var(--ease)}
-  .toast.show{opacity:1;transform:translate(-50%,0)}
-
-  /* keyboard help */
-  .help{position:fixed;inset:0;z-index:130;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-  .help[hidden]{display:none}
-  .help-card{width:min(420px,100%);background:var(--card);border:1px solid var(--line2);border-radius:18px;padding:22px 24px 24px}
-  .help-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-  .help-h h3{font-family:var(--serif);font-weight:400;font-size:28px}
-  .help-h button{width:34px;height:34px;border-radius:50%;border:0;background:var(--chip);color:var(--fg);font-size:20px;line-height:1;cursor:pointer;transition:transform .15s var(--ease)}
-  .help-h button:active{transform:scale(.9)}
-  .help ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;color:var(--soft);font-size:14.5px}
-  .help li{display:flex;align-items:center;gap:10px}
-
-  /* exit pill (visible only in blueprint mode) */
-  .exit-bp{display:none;position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:95;transform:translateX(-50%);align-items:center;gap:10px;
-    padding:13px 20px 13px 17px;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:600 15px var(--sans);cursor:pointer;
-    box-shadow:0 8px 28px rgba(0,0,0,.35),0 0 0 4px rgba(143,227,255,.25);animation:popin .45s var(--ease);transition:box-shadow .2s,transform .15s var(--ease)}
-  .exit-bp:hover{box-shadow:0 8px 28px rgba(0,0,0,.4),0 0 0 6px rgba(143,227,255,.4)}
-  .exit-bp:active{transform:translateX(-50%) scale(.95)}
-  .exit-bp svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-  .exit-bp kbd{background:transparent;color:inherit;border-color:rgba(11,49,87,.35);opacity:.7}
-  @keyframes popin{from{opacity:0;transform:translate(-50%,16px)}to{opacity:1;transform:translateX(-50%)}}
-  @media(hover:none){.exit-bp kbd{display:none}}
-
-  /* blueprint-only furniture (hidden in normal mode) */
-  .xh,.xv,.coord,.tblock,.sweep{display:none;position:fixed;pointer-events:none}
-  .sweep{top:0;bottom:0;left:0;width:2px;z-index:150;background:var(--accent);box-shadow:0 0 24px 6px rgba(143,227,255,.55),-120px 0 120px 20px rgba(143,227,255,.12);opacity:0}
-  .sweep.go{display:block;animation:sweep .95s cubic-bezier(.6,.05,.3,1) forwards}
-  @keyframes sweep{0%{left:0;opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
-  @keyframes plot{from{clip-path:inset(-14px 100% -4px -4px)}to{clip-path:inset(-14px -4px -4px -4px)}}
 
   /* one quiet fade-in per block */
   .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s var(--ease),transform .6s var(--ease),border-color .3s,background-color .3s}
@@ -366,90 +328,6 @@
   .bc.in.hot{--ty:-2px}
   .feat.in.hot{--ty:-3px}
 
-  /* =====================================================
-     BLUEPRINT MODE  (palette + drafting-sheet behaviour)
-     ===================================================== */
-  :root[data-mode="blueprint"]{
-    color-scheme:dark;
-    --bg:#0b3157; --fg:#eaf4ff; --soft:#bcd5ee; --muted:#88aed3;
-    --line:rgba(190,222,255,.38); --line2:rgba(222,240,255,.8); --dot:#4a82b8; --dot2:#8dbbe6;
-    --card:rgba(8,40,74,.86); --chip:rgba(255,255,255,.08); --hover:rgba(255,255,255,.11);
-    --accent:#8fe3ff;
-    --nav-bg:rgba(11,49,87,.88); --nav-solid:#0b3157; --nav-line:rgba(190,222,255,.22);
-    --ph1:#0e3c68; --ph2:#134a7e; --mk:#0b3157; --soc-hover:brightness(.7); --shim:rgba(255,255,255,.1);
-    --glow-core:rgba(143,227,255,.10); --glow-soft:rgba(143,227,255,.05); --card-glow:rgba(143,227,255,.13);
-    --serif:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    --cm:linear-gradient(var(--accent),var(--accent));
-    --grid:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.11) 1px,transparent 1px);
-  }
-  :root[data-mode="blueprint"] body,
-  :root[data-mode="blueprint"] h2{background-color:var(--bg);background-image:var(--grid);background-size:20px 20px,20px 20px,100px 100px,100px 100px;background-attachment:fixed}
-  :root[data-mode="blueprint"] body::before{content:"SHEET 01 / 01  ·  SCALE 1:1  ·  REV. A";position:fixed;left:16px;bottom:14px;z-index:40;
-    font:500 10px/1 var(--serif);letter-spacing:.16em;color:var(--muted);pointer-events:none}
-  :root[data-mode="blueprint"] h2::before{content:"SEC. " counter(sec,decimal-leading-zero);display:block;margin-bottom:6px;font:500 11px/1 var(--serif);letter-spacing:.16em;color:var(--accent)}
-  /* section titles get a dimension line instead of the soft fade */
-  :root[data-mode="blueprint"] h2::after{height:7px;top:calc(100% - 2px);
-    background:
-      linear-gradient(var(--accent),var(--accent)) left center/1px 7px no-repeat,
-      linear-gradient(var(--accent),var(--accent)) right center/1px 7px no-repeat,
-      repeating-linear-gradient(90deg,var(--accent) 0 5px,transparent 5px 9px) center/100% 1px no-repeat;opacity:.55}
-  :root[data-mode="blueprint"] :is(.bc,.feat)::before{content:"FIG. " counter(sec,decimal-leading-zero) "." counter(card);position:absolute;top:-8px;left:22px;z-index:3;
-    padding:0 8px;background:var(--bg);color:var(--accent);font:500 10px/16px var(--serif);letter-spacing:.16em}
-  :root[data-mode="blueprint"] h1{font-size:clamp(32px,7vw,54px);letter-spacing:-.04em}
-  :root[data-mode="blueprint"] h1::after{content:"◄ A-01 · PRIMARY ELEMENT";margin-left:16px;vertical-align:middle;font:500 10px var(--serif);letter-spacing:.16em;color:var(--accent);white-space:nowrap}
-  :root[data-mode="blueprint"] .cp-big{font-size:clamp(40px,9vw,60px);letter-spacing:-.04em}
-  :root[data-mode="blueprint"] .feat-m{font-size:clamp(32px,7.5vw,46px);letter-spacing:-.04em}
-  :root[data-mode="blueprint"] .pr .big{font-size:clamp(38px,9vw,64px);letter-spacing:-.04em}
-  :root[data-mode="blueprint"] :is(.bc-title,.pj h3){font-size:clamp(24px,5.4vw,30px);letter-spacing:-.03em}
-  :root[data-mode="blueprint"] .cp-plat{font-size:clamp(22px,5vw,28px);letter-spacing:-.03em}
-  :root[data-mode="blueprint"] .cta h3{font-size:clamp(26px,6vw,34px);letter-spacing:-.03em}
-  :root[data-mode="blueprint"] h2{font-weight:500;letter-spacing:-.03em}
-  :root[data-mode="blueprint"] nav#nav a.brand{font-size:18px}
-  :root[data-mode="blueprint"] :is(.bc,.feat,.cp-list){border-radius:6px}
-  :root[data-mode="blueprint"] :is(.btn,.btn.hello,.btn.soc,.sk,.secret,.photo,.pj .cover,.logo.big){border-radius:4px}
-  :root[data-mode="blueprint"] :is(.tool,.badge,.pct,.gallery .ph){border-radius:3px}
-  :root[data-mode="blueprint"] .btn.hello{background:transparent;border-color:var(--fg);color:var(--fg)}
-  :root[data-mode="blueprint"] .btn.hello:hover{background:var(--hover);border-color:var(--accent)}
-  :root[data-mode="blueprint"] :is(.sk,.tool) img{filter:brightness(0) invert(1)!important;opacity:.92}
-  :root[data-mode="blueprint"] svg.i{color:var(--fg)!important}
-  :root[data-mode="blueprint"] :is(.photo img,.pj .cover img,.gallery img){filter:grayscale(1) contrast(1.1) brightness(.9)}
-  :root[data-mode="blueprint"] :is(.photo,.pj .cover,.gallery .ph)::after{content:"";position:absolute;inset:0;pointer-events:none;background:#3a8be0;mix-blend-mode:color;opacity:.85}
-  :root[data-mode="blueprint"] .secret{color:var(--fg)}
-  :root[data-mode="blueprint"] #themeBtn{display:none}
-  :root[data-mode="blueprint"] .exit-bp{display:inline-flex}
-  :root[data-mode="blueprint"] .to-top{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-
-  /* drafting corner marks on every card */
-  :root[data-mode="blueprint"] :is(.bc-in,.feat){
-    background-image:var(--cm),var(--cm),var(--cm),var(--cm),var(--cm),var(--cm),var(--cm),var(--cm);
-    background-repeat:no-repeat;
-    background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%;
-    background-size:16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px,16px 2px,2px 16px}
-  /* cards are "plotted" onto the sheet left to right as they scroll in */
-  :root[data-mode="blueprint"] :is(.bc,.feat,.cp-list).in{animation:plot 1s var(--ease) both}
-  /* skills get part numbers */
-  :root[data-mode="blueprint"] .sk::before{content:counter(pt,decimal-leading-zero);align-self:flex-start;font:500 9px/1 var(--serif);letter-spacing:.08em;color:var(--accent)}
-  /* rating ladders become measuring rulers */
-  :root[data-mode="blueprint"] .band i{border-radius:0;height:10px;background-image:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 8px)}
-  :root[data-mode="blueprint"] .band u{border-radius:0;opacity:.9}
-  :root[data-mode="blueprint"] .band .dot{border-radius:0;transform:translate(-50%,-50%) rotate(45deg)}
-  :root[data-mode="blueprint"] .cp-rank::before{content:"⌀ "}
-
-  /* crosshair + live coordinates + title block (desktop pointers only) */
-  @media(hover:hover) and (min-width:721px){
-    :root[data-mode="blueprint"] body{cursor:crosshair}
-    :root[data-mode="blueprint"] :is(a,button,.sk){cursor:crosshair}
-    :root[data-mode="blueprint"] .xh{display:block;left:0;right:0;top:0;height:1px;z-index:45;background:rgba(143,227,255,.32);transform:translateY(var(--y,-10px))}
-    :root[data-mode="blueprint"] .xv{display:block;top:0;bottom:0;left:0;width:1px;z-index:45;background:rgba(143,227,255,.32);transform:translateX(var(--x,-10px))}
-    :root[data-mode="blueprint"] .coord{display:block;left:0;top:0;z-index:46;padding:2px 7px;background:var(--bg);border:1px solid var(--line);color:var(--accent);
-      font:500 10px/16px var(--serif);letter-spacing:.12em;white-space:nowrap;transform:translate(calc(var(--x,-200px) + 14px),calc(var(--y,-200px) + 14px))}
-    :root[data-mode="blueprint"] .tblock{display:grid;grid-template-columns:1fr 1fr;right:16px;bottom:14px;z-index:40;width:210px;border:1px solid var(--line2);background:var(--bg)}
-    .tblock div{padding:5px 8px;border:0 solid var(--line);font:500 11px/1.2 var(--serif);letter-spacing:.1em;color:var(--fg)}
-    .tblock div:nth-child(odd){border-right-width:1px}
-    .tblock div:nth-child(-n+2){border-bottom-width:1px}
-    .tblock small{display:block;font-size:8px;letter-spacing:.18em;color:var(--muted);margin-bottom:2px}
-  }
-
   @media(max-width:720px){
     body{font-size:15.5px}
     section,header{padding:40px 20px}
@@ -457,9 +335,6 @@
     footer{padding:36px 20px 44px}
     h2{position:static;padding:0;margin:0 0 28px;background:none}
     h2::after{display:none}
-    :root[data-mode="blueprint"] h2{background-image:none;background-color:transparent}
-    :root[data-mode="blueprint"] h2::after{display:none}
-    :root[data-mode="blueprint"] h1::after{display:none}
     .hero{grid-template-columns:1fr;gap:28px}
     .photo{order:-1;width:112px;border-radius:18px;font-size:40px}
     h1{font-size:48px}
@@ -475,8 +350,8 @@
     .pj-body{padding:20px 8px 8px}
     .cp-row{grid-template-columns:1fr;gap:10px;padding:24px 20px}
     .cp-scale{margin-top:6px}
-    .band:not(.cur) span{visibility:hidden}
-    .band.cur span{overflow:visible}
+    .labels span:not(.cur){visibility:hidden}
+    .labels span.cur{overflow:visible}
     .cp-big{text-align:left;font-size:64px}
     .cp-d{text-align:left}
     .pr .big{font-size:64px}
@@ -487,9 +362,6 @@
     .feats{grid-template-columns:1fr}
     .feat-m{font-size:52px}
     .cta h3{font-size:34px}
-    .help ul{grid-template-columns:1fr}
-    :root[data-mode="blueprint"] body::before{display:none}
-    :root[data-mode="blueprint"] nav#nav ul a{font-size:26px}
 
     /* hamburger nav */
     nav#nav{justify-content:space-between;padding:0 8px 0 20px}
@@ -526,31 +398,19 @@
     .reveal{opacity:1;transform:none;transition:none}
     .bc.in.hot,.feat.in.hot{transform:none}
     img[data-fade]{filter:none;transform:none;transition:opacity .2s}
-    .skel::before,.exit-bp,.sweep.go{animation:none}
-    :root[data-mode="blueprint"] :is(.bc,.feat,.cp-list).in{animation:none}
-    .band u{transition:none}
-    .cp-list .band .dot{transition:none}
+    .skel::before{animation:none}
+    .segs.fillc,.bar .dot{transition:none}
   }
 </style>
 </head>
 <body>
 <div class="glow" id="glow" aria-hidden="true"></div>
-<div class="xh" id="xh" aria-hidden="true"></div>
-<div class="xv" id="xv" aria-hidden="true"></div>
-<div class="coord" id="coord" aria-hidden="true">X 0000 · Y 0000</div>
-<div class="sweep" id="sweep" aria-hidden="true"></div>
-<div class="tblock" aria-hidden="true">
-  <div><small>PROJECT</small>PORTFOLIO</div>
-  <div><small>DRAWN BY</small>A. PANDEY</div>
-  <div><small>SHEET</small>01 / 01</div>
-  <div><small>REV</small>A</div>
-</div>
 <nav id="nav" aria-label="Sections">
   <div class="progress" id="progress" aria-hidden="true"></div>
   <a class="brand" href="#hero" aria-label="Back to top">AP</a>
   <ul id="navlinks"></ul>
   <div class="nav-tools">
-    <button id="themeBtn" type="button" aria-label="Switch to light theme" title="Toggle theme (T)">
+    <button id="themeBtn" type="button" aria-label="Switch to light theme" title="Toggle theme">
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     </button>
@@ -576,18 +436,7 @@
 <button class="to-top" id="toTop" type="button" aria-label="Back to top">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
-<button class="exit-bp" id="exitBp" type="button">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.500a5.500 5.500 0 0 1 0 11H11"/></svg>
-  <span>Back to normal</span><kbd>Esc</kbd>
-</button>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="tip" role="tooltip"></div>
-<div class="help" id="help" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" hidden>
-  <div class="help-card">
-    <div class="help-h"><h3>Keyboard shortcuts</h3><button id="helpClose" type="button" aria-label="Close shortcuts">×</button></div>
-    <ul id="helpList"></ul>
-  </div>
-</div>
 
 <script>
 /* =====================================================
@@ -810,22 +659,28 @@ section("projects", "Projects", DATA.projects.map(p => {
     <div class="pj-body">
       <div class="pj-head"><h3>${esc(p.name)}</h3><span class="status">Completed</span></div>
       <p>${esc(p.desc)}</p>
-      <div class="chips">${p.tech.map(([n, d, f]) => `<span class="tool">${logoImg(d, f)}${esc(n)}</span>`).join("")}</div>
+      <ul class="stack">${p.tech.map(([n, d, f]) => `<li>${logoImg(d, f)}${esc(n)}</li>`).join("")}</ul>
       <div class="pj-btns">${links.map(([l,u]) => ext(l, u, l === "Live" ? "prime" : "")).join("")}</div>
     </div>
   </div></article>`; }).join(""));
 
-/* rating ladder: tier bands, filled up to the current rating */
+/* rating ladder: ONE continuous bar, filled from the left start to the current rating */
 const cpScale = c => {
   const s = c.scale; if (!s) return "";
   const r = +c.rating, n = s.bands.length;
   let idx = 0; s.bands.forEach(([, from], i) => { if (r >= from) idx = i; });
   const from = s.bands[idx][1], to = idx < n - 1 ? s.bands[idx + 1][1] : s.end;
   const frac = Math.max(0, Math.min(1, (r - from) / (to - from)));
-  return `<div class="cp-scale" aria-hidden="true"><div class="bands">${s.bands.map(([name], i) => {
-    const f = i < idx ? 100 : i === idx ? frac * 100 : 0;
-    return `<div class="band${i === idx ? " cur" : ""}"><i><u style="--f:${f.toFixed(1)}%"></u></i>${i === idx ? `<b class="dot" style="left:${(frac * 100).toFixed(1)}%"></b>` : ""}<span>${esc(name)}</span></div>`;
-  }).join("")}</div></div>`;
+  const P = ((idx + frac) / n * 100).toFixed(2);
+  const segs = s.bands.map(() => "<i></i>").join("");
+  return `<div class="cp-scale" aria-hidden="true">
+    <div class="bar" style="--p:${P}%">
+      <div class="segs">${segs}</div>
+      <div class="segs fillc">${segs}</div>
+      <b class="dot"></b>
+    </div>
+    <div class="labels">${s.bands.map(([name], i) => `<span${i === idx ? ' class="cur"' : ""}>${esc(name)}</span>`).join("")}</div>
+  </div>`;
 };
 
 section("cp", "Problem Solving", `
@@ -882,11 +737,7 @@ section("personal", "Personal", `
   </div></article>`);
 
 $("footer").innerHTML = `
-  <div class="cta"><h3>Let's build something.</h3>${emailBtn}</div>
-  <div class="secret-row">
-    <p class="kbd-hint">Press <kbd>K</kbd> for keyboard shortcuts</p>
-    <button id="secretBtn" class="secret" type="button" aria-pressed="false" aria-label="The other side"><span id="secretLabel">??</span></button>
-  </div>`;
+  <div class="cta"><h3>Let's build something.</h3>${emailBtn}</div>`;
 document.title = DATA.name + " — Portfolio";
 
 /* ================= IMAGE SKELETON + BLUR-UP ================= */
@@ -923,6 +774,7 @@ menuBtn.addEventListener("click", () => setMenu(!navEl.classList.contains("open"
 navUl.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
 navEl.querySelector(".brand").addEventListener("click", () => setMenu(false));
 matchMedia("(min-width:721px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
+window.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
 
 /* ================= SCROLL PROGRESS + BACK TO TOP ================= */
 const progress = $("progress"), toTop = $("toTop");
@@ -942,14 +794,9 @@ toTop.addEventListener("click", () => scrollTo({ top: 0, behavior: REDUCE ? "aut
 /* ================= THEME TOGGLE ================= */
 const root = document.documentElement;
 const themeMeta = document.querySelector('meta[name="theme-color"]');
-const isBp = () => root.getAttribute("data-mode") === "blueprint";
-const syncMeta = () => {
-  if (!themeMeta) return;
-  themeMeta.setAttribute("content", isBp() ? "#0b3157" : root.getAttribute("data-theme") === "light" ? "#e4e5ea" : "#0a0a0b");
-};
 const applyTheme = (t, save) => {
   root.setAttribute("data-theme", t);
-  syncMeta();
+  if (themeMeta) themeMeta.setAttribute("content", t === "light" ? "#e4e5ea" : "#0a0a0b");
   $("themeBtn").setAttribute("aria-label", t === "light" ? "Switch to dark theme" : "Switch to light theme");
   if (save) { try { localStorage.setItem("theme", t); } catch (e) {} }
 };
@@ -960,54 +807,14 @@ $("themeBtn").addEventListener("click", () => {
   setTimeout(() => root.classList.remove("theme-anim"), 450);
 });
 
-/* ================= TOAST ================= */
-const toastEl = $("toast");
-let toastT = 0;
-const showToast = (msg, ms = 4200) => {
-  toastEl.textContent = msg;
-  toastEl.classList.add("show");
-  clearTimeout(toastT);
-  toastT = setTimeout(() => toastEl.classList.remove("show"), ms);
-};
-
-/* ================= BLUEPRINT MODE (the other side) ================= */
-const secretBtn = $("secretBtn"), sweepEl = $("sweep");
-const applyMode = (bp, { animate = false, toast = false } = {}) => {
-  if (animate) root.classList.add("theme-anim");
-  if (bp) root.setAttribute("data-mode", "blueprint"); else root.removeAttribute("data-mode");
-  try { bp ? sessionStorage.setItem("mode", "blueprint") : sessionStorage.removeItem("mode"); } catch (e) {}
-  secretBtn.setAttribute("aria-pressed", bp);
-  syncMeta();
-  if (animate) {
-    setTimeout(() => root.classList.remove("theme-anim"), 500);
-    if (!REDUCE) { sweepEl.classList.remove("go"); void sweepEl.offsetWidth; sweepEl.classList.add("go"); }
-  }
-  if (toast) showToast(bp
-    ? "You found the other side. Press Esc or tap “Back to normal” anytime to return."
-    : "Back to normal.", bp ? 4800 : 1800);
-};
-applyMode(isBp());
-sweepEl.addEventListener("animationend", () => sweepEl.classList.remove("go"));
-secretBtn.addEventListener("click", () => applyMode(!isBp(), { animate: true, toast: true }));
-$("exitBp").addEventListener("click", () => applyMode(false, { animate: true, toast: true }));
-
 /* ================= CURSOR GLOW + CARD TILT =================
    - Outside cards: soft page-wide glow follows the cursor.
    - Over a card: page glow fades out, a smudged glow shows inside
      that card only, and the card tilts/lifts very slightly.
-   - Blueprint mode: crosshair lines + live X/Y readout follow the cursor.
    ============================================================== */
-const glow = $("glow"), xh = $("xh"), xv = $("xv"), coord = $("coord");
+const glow = $("glow");
 const CARD_SEL = ".bc, .cp-list, .feat";
 let gx = 0, gy = 0, gRaf = 0, hotCard = null, hasPointer = false;
-
-const pad4 = n => String(Math.max(0, Math.round(n))).padStart(4, "0");
-const xhair = () => {
-  const s = document.documentElement.style;
-  s.setProperty("--x", gx + "px");
-  s.setProperty("--y", gy + "px");
-  coord.textContent = "X " + pad4(gx) + " · Y " + pad4(gy + scrollY);
-};
 
 const clearTilt = c => { c.style.removeProperty("--rx"); c.style.removeProperty("--ry"); };
 const setHot = card => {
@@ -1018,7 +825,6 @@ const setHot = card => {
 const tiltMax = c => c.classList.contains("feat") ? 2.5 : c.classList.contains("bc") ? 1.2 : 0;
 
 const updateGlow = target => {
-  if (isBp()) xhair();
   let card = target && target.closest ? target.closest(CARD_SEL) : null;
   /* small hysteresis so a lifted/tilted card doesn't flicker at its edge */
   if (!card && hotCard) {
@@ -1131,36 +937,6 @@ if (!REDUCE) {
   }), { threshold: 0.5 });
   items.forEach(({ el }) => countIO.observe(el));
 }
-
-/* ================= KEYBOARD SHORTCUTS ================= */
-const help = $("help"), helpClose = $("helpClose");
-$("helpList").innerHTML = NAV.map(([, l], i) => `<li><kbd>${i + 1}</kbd><span>${l}</span></li>`).join("")
-  + `<li><kbd>T</kbd><span>Toggle theme</span></li><li><kbd>K</kbd><span>Show / hide shortcuts</span></li><li><kbd>Esc</kbd><span>Close</span></li>`;
-let helpFrom = null;
-const openHelp = () => { helpFrom = document.activeElement; help.hidden = false; helpClose.focus(); };
-const closeHelp = () => { help.hidden = true; if (helpFrom && helpFrom.focus) helpFrom.focus(); };
-helpClose.addEventListener("click", closeHelp);
-help.addEventListener("click", e => { if (e.target === help) closeHelp(); });
-
-const typing = t => t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
-window.addEventListener("keydown", e => {
-  if (e.key === "Escape") {
-    if (!help.hidden) { closeHelp(); return; }
-    if (isBp()) applyMode(false, { animate: true, toast: true });
-    setMenu(false);
-    return;
-  }
-  if (e.ctrlKey || e.metaKey || e.altKey || typing(e.target)) return;
-  if (e.key.toLowerCase() === "k") { help.hidden ? openHelp() : closeHelp(); return; }
-  if (!help.hidden) return;
-  if (/^[1-8]$/.test(e.key)) {
-    const id = NAV[+e.key - 1][0];
-    $(id).scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" });
-    setMenu(false);
-    return;
-  }
-  if (e.key.toLowerCase() === "t" && !isBp()) $("themeBtn").click();
-});
 
 /* ================= VIEW COUNTER ================= */
 (async () => {
