@@ -86,10 +86,8 @@
   .spacer.end::after,.spacer.end::before{display:none}
   section,header{scroll-margin-top:48px}
 
-  /* sticky section titles (desktop) */
-  h2{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.1;letter-spacing:-.01em;
-    position:sticky;top:48px;z-index:5;background:var(--bg);padding:14px 0 10px;margin:-14px 0 18px}
-  h2::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+  /* section titles scroll normally (not sticky) */
+  h2{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.1;letter-spacing:-.01em;margin:0 0 28px}
 
   /* nav */
   nav#nav{position:fixed;top:0;left:0;right:0;height:48px;z-index:100;display:flex;align-items:center;justify-content:center;padding:0 12px;
@@ -313,8 +311,7 @@
     section,header{padding:40px 20px}
     #hero{padding:40px 20px}
     footer{padding:36px 20px 44px}
-    h2{position:static;padding:0;margin:0 0 28px;background:none}
-    h2::after{display:none}
+    h2{margin:0 0 28px}
     .hero{grid-template-columns:1fr;gap:28px}
     .photo{order:-1;width:112px;border-radius:18px;font-size:40px}
     h1{font-size:48px}
@@ -458,9 +455,11 @@ const DATA = {
 
   leadership: [
     { title: "Placement Coordinator", company: "Bennett University", badge: "Placement cell", when: "May 2025 – Feb 2026", img: "ben.png",
-      points: ["Acted as a link between students and the placement cell. Volunteered for placement drive & did NOC verification work (so many calls, got banned on whatsapp)."] },
+      points: ["Acted as a link between students and the placement cell. Volunteered for placement drive & did NOC verification work (so many calls, got banned on whatsapp)."],
+      tools: [["Communication",null,"chat"],["Coordination",null,"users"],["Stakeholder Management",null,"flag"],["Cold Calling",null,"phone"],["Ownership",null,"bolt"]] },
     { title: "DSA/CP Lead", company: "Google Developers Group", badge: "Tech club", when: "Sep 2024 – Aug 2025", img: "gdg.png",
-      points: ["Taught DSA to 40+ juniors by conducting ~12 offline weekly sessions. As a club we organised 5+ events with 500+ attendees across the tenure."] }
+      points: ["Taught DSA to 40+ juniors by conducting ~12 offline weekly sessions. As a club we organised 5+ events with 500+ attendees across the tenure."],
+      tools: [["Mentoring",null,"book"],["Public Speaking",null,"mic"],["Teaching",null,"tree"],["Event Management",null,"cal"],["Team Leadership",null,"users"]] }
   ],
 
   projects: [
@@ -571,12 +570,19 @@ const ICONS = {
   mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
   video:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/>',
   bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
-  play:'<circle cx="12" cy="12" r="9"/><path d="m10 8.500 6 3.500-6 3.500z"/>'
+  play:'<circle cx="12" cy="12" r="9"/><path d="m10 8.500 6 3.500-6 3.500z"/>',
+  users:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.300 2.700-6 6-6s6 2.700 6 6"/><circle cx="17" cy="9" r="2.500"/><path d="M17 14c2.500 0 4.500 2 4.500 5"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-11.600 7.100L4 20l1-4.500A8 8 0 1 1 21 12z"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  phone:'<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+  flag:'<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>'
 };
 /* colors for the stroke icons (mid-tones that read well in both themes) */
 const ICON_COLORS = {
   tree:"#10b981", algo:"#06b6d4", ml:"#8b5cf6", layers:"#0ea5e9", cpu:"#f97316", cube:"#ec4899",
-  db:"#ca8a04", globe:"#14b8a6", code:"#64748b", mic:"#ef4444", video:"#3b82f6", bolt:"#f59e0b", play:"#22c55e"
+  db:"#ca8a04", globe:"#14b8a6", code:"#64748b", mic:"#ef4444", video:"#3b82f6", bolt:"#f59e0b", play:"#22c55e",
+  users:"#6366f1", chat:"#0ea5e9", cal:"#f97316", phone:"#22c55e", book:"#a855f7", flag:"#ef4444"
 };
 const svg = k => `<svg class="i" viewBox="0 0 24 24" style="color:${ICON_COLORS[k] || ICON_COLORS.code}" aria-hidden="true">${ICONS[k] || ICONS.code}</svg>`;
 /* dev can be "name" (uses -original) or "name:variant" (e.g. "django:plain") */
