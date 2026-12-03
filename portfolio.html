@@ -211,8 +211,17 @@
 
   /* projects */
   .bc-in.pj{padding:12px}
-  .pj .cover{aspect-ratio:16/6;border-radius:14px;border:1px solid var(--line);overflow:hidden}
-  .pj .cover img{width:100%;height:100%;object-fit:cover;display:block}
+.pj .cover {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  line-height: 0;
+}
+.pj .cover img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
   .pj-body{padding:20px 14px 12px}
   .pj-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
   .pj h3{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.05;letter-spacing:-.015em}
