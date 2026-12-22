@@ -409,11 +409,11 @@
 <div class="page">
   <div class="spacer"></div>
   <header id="hero"></header>
-  <section id="skills"></section>
   <section id="work"></section>
   <section id="projects"></section>
   <section id="cp"></section>
   <section id="achievements"></section>
+  <section id="skills"></section>
   <section id="leadership"></section>
   <section id="personal"></section>
   <footer id="footer"></footer>
@@ -738,8 +738,9 @@ document.querySelectorAll("img[data-fade]").forEach(img => {
 });
 
 /* ================= NAV ================= */
-const NAV = [["hero","About"],["skills","Skills"],["work","Experience"],["projects","Projects"],
-             ["cp","Problem Solving"],["achievements","Achievements"],["leadership","Leadership"],["personal","Personal"]];
+const NAV = [["hero","About"],["work","Experience"],["projects","Projects"],
+             ["cp","Problem Solving"],["achievements","Achievements"],["skills","Skills"],
+             ["leadership","Leadership"],["personal","Personal"]];
 const navUl = $("navlinks");
 navUl.innerHTML = NAV.map(([id,l],i) => `<li style="--i:${i}"><a href="#${id}">${l}</a></li>`).join("");
 const navLinks = [...document.querySelectorAll("#navlinks a")];
