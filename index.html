@@ -486,12 +486,12 @@ const DATA = {
                "**Stateless by design**: four serverless endpoints on Vercel, with the browser owning session state and nothing persisted. Every failure path has a visible message and a retry."],
       tech: [["JavaScript","javascript"],["React","react"],["Node.js","nodejs"],["Express","express"],["Groq SDK",null,"bolt"],["Llama 3.1",null,"ml"],["Whisper v3",null,"mic"]],
       links: [["Repo","https://github.com/AkshatPandey2006/GetMock-AI"],["Live","https://get-mock-ai.vercel.app/"]] },
-    { name: "Streamify", img: "str.png", desc: "A full-stack MERN social platform that connects language learners and tutors through chat and video. Surpassed 50 accounts.",
-      points: ["Real-time **video meetings and chat** with the Stream SDK, including **screen sharing** during calls.",
-               "Full message management: **edit, delete, pin and react** to messages.",
-               "Friend requests to connect learners with tutors, with JWT-based auth on MongoDB.",
-               "Custom hooks with **TanStack Query** for clean data fetching and state, deployed on Render."],
-      tech: [["MongoDB","mongodb"],["Express","express"],["React","react"],["Node.js","nodejs"],["Stream SDK",null,"video"],["TanStack Query",null,"layers"]],
+    { name: "Streamify", img: "str.png", desc: "A language exchange platform where learners and tutors connect, chat and meet face to face on video. Sign up, send a friend request and start practising, all in one place. Surpassed 50 accounts.",
+      points: ["**Real-time chat and video meetings** built on the **Stream SDK**, with **screen sharing** during calls and the ability to **edit, delete, pin and react** to messages.",
+               "The **Express** server syncs each profile to Stream and issues **chat tokens** only to logged-in users, so the Stream API secret never reaches the browser.",
+               "**JWT auth** in an HTTP-only, same-site cookie, **bcrypt** password hashing and an onboarding flow for native and learning languages.",
+               "A **friend request system** backed by **MongoDB** that blocks duplicate requests and lets only the recipient accept, with data fetched through **TanStack Query** hooks. Deployed on **Render**."],
+      tech: [["JavaScript","javascript"],["React","react"],["Node.js","nodejs"],["Express","express"],["MongoDB","mongodb"],["Stream SDK",null,"video"],["TanStack Query",null,"layers"]],
       links: [["Repo","https://github.com/AkshatPandey2006/Stream_Video_and_Chat?tab=readme-ov-file"],["Live","https://stream-video-and-chat.onrender.com/login"],["Video","https://www.youtube.com/watch?v=oExpLqHjnMk"]] }
   ],
 
