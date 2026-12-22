@@ -450,15 +450,13 @@ const DATA = {
     ["Fundamentals", [["Operating Systems",null,"cpu"],["OOP",null,"cube"],["DBMS",null,"db"],["Computer Networks",null,"globe"]]]
   ],
 
-  work: [
+    work: [
     { title: "SDE Intern", company: "myCBSEguide", badge: "Internship", when: "Jun '26 – Nov '26",
       img: "mcg.png",
-      points: ["Shipped **92 merged PRs** in 6 months across a production Django + Angular codebase, ramping up on a completely new stack (Python, Django, TypeScript, Angular, Docker, Celery, RabbitMQ) and contributing from week one.",
-               "Built an internal **Chapter & Topic Tagging tool for PYQs** (Python, Django, Pydantic, LLM integration), making the tagging workflow **50% faster**.",
-               "Built an **error log for Create Paper Step 2**, an internal tool that makes failures visible and debuggable instead of silent.",
-               "Shipped new features on **Examin8**: an AI chatbot for blueprint creation, editing blueprint details after creation, student details in generated PDFs, a new dark theme for the dashboard, and fixes across the app.",
-               "Led a **UI/UX revamp** of every page of app.examin8.com, the Examin8 and myCBSEguide landing pages, and the question paper PDF and invoice design.",
-               "Removed **50K+ lines** of legacy code while rebuilding screens, leaving a leaner codebase. Wrote test cases for new functions to keep releases safe."],
+      points: ["Shipped **92 merged PRs in 6 months** across a production **Django + Angular** codebase.",
+               "Built a **Chapter & Topic Tagging tool**, cutting PYQ tagging time by **50%**.",
+               "Led a **UI/UX revamp** of app.examin8.com; removed **50K+ lines** of legacy code and added tests for functions.",
+               "Built an **error log** for Create Paper Step 2, a **blueprint chatbot** and a **dark theme** on Examin8."],
       tools: [["Python","python"],["Django","django:plain"],["TypeScript","typescript"],["Angular","angular"],["Node.js","nodejs"],["SQL","mysql","db"],["Docker","docker"],["Tailwind CSS","tailwindcss"],["Celery","celery"],["RabbitMQ","rabbitmq"],["Puppeteer","puppeteer"],["PHP","php"]] }
   ],
 
@@ -472,27 +470,24 @@ const DATA = {
   ],
 
   projects: [
-    { name: "Sketchroom", img: "sketch.png", desc: "A real-time collaborative whiteboard with live cursors, built-in voice, chat and full session replay. No accounts, no installs: open a room, send the link, start drawing.",
-      points: ["Shapes sync over **Socket.IO** as atomic elements keyed by id, with last-write-wins merging and throttled drag updates for smooth multiplayer drawing.",
-               "A **custom Canvas 2D renderer** written from scratch: infinite pan/zoom, hit-testing, resize handles, minimap and PNG export, all from one shared draw routine.",
-               "**Peer-to-peer voice** over WebRTC and PeerJS, so audio never touches the server. Also includes live chat, follow mode, laser pointer and a host-controlled timer.",
-               "**Session replay** rebuilds the board at any moment from a coalesced history log. The server is authoritative, with a per-socket rate limiter, payload caps and crypto-random room IDs."],
-      tech: [["React","react"],["Node.js","nodejs"],["Express","express"],["Socket.IO","socketio"],["Canvas 2D",null,"code"],["WebRTC",null,"mic"]],
-      links: [["Repo","https://github.com/AkshatPandey2006/Real-Code-Editor"],["Live","https://real-code-editor-4yx6.onrender.com/"]] },
-        { name: "Panelist", img: "panel.png", desc: "A voice-first mock interviewer that grills you on your own resume, then scores you like a hiring committee. No accounts, no installs: upload a PDF, answer out loud, read your report. Gained 300+ organic users.",
-      points: ["The resume PDF is parsed server-side and becomes the grounding context for a **12-turn, 10-minute** session. The full history is resent every turn, so a vague answer gets a sharper follow-up, with an optional **tough mode**.",
-               "A **voice pipeline** with no TTS service: **MediaRecorder** captures audio, **Whisper large-v3** transcribes it (95%+ accuracy), **Llama 3.1 on Groq** writes the next question, and the browser speaks it with the **Web Speech API**.",
-               "Ends with a **structured JSON report** (verdict, overall score, per-skill metrics, strengths and gaps) that maps field by field to the UI. Timer, interviewer sign-off and manual end all funnel through one guarded exit, so the report is requested exactly once.",
-               "**Stateless by design**: four serverless endpoints on Vercel, with the browser owning session state and nothing persisted. Every failure path has a visible message and a retry."],
+    { name: "Panelist", img: "panel.png", desc: "",
+      points: ["Built a **voice AI mock interviewer** that runs **12-turn** interviews from a resume; **300+ users**.",
+               "Built a **MediaRecorder → Whisper v3 → Llama 3.1 → Web Speech API** pipeline.",
+               "Generated a structured **JSON scorecard** on a **stateless** setup of 4 Vercel serverless endpoints."],
       tech: [["JavaScript","javascript"],["React","react"],["Node.js","nodejs"],["Express","express"],["Groq SDK",null,"bolt"],["Llama 3.1",null,"ml"],["Whisper v3",null,"mic"]],
       links: [["Repo","https://github.com/AkshatPandey2006/GetMock-AI"],["Live","https://get-mock-ai.vercel.app/"]] },
-    { name: "Streamify", img: "str.png", desc: "A language exchange platform where learners and tutors connect, chat and meet face to face on video. Sign up, send a friend request and start practising, all in one place. Surpassed 50 accounts.",
-      points: ["**Real-time chat and video meetings** built on the **Stream SDK**, with **screen sharing** during calls and the ability to **edit, delete, pin and react** to messages.",
-               "The **Express** server syncs each profile to Stream and issues **chat tokens** only to logged-in users, so the Stream API secret never reaches the browser.",
-               "**JWT auth** in an HTTP-only, same-site cookie, **bcrypt** password hashing and an onboarding flow for native and learning languages.",
-               "A **friend request system** backed by **MongoDB** that blocks duplicate requests and lets only the recipient accept, with data fetched through **TanStack Query** hooks. Deployed on **Render**."],
-      tech: [["JavaScript","javascript"],["React","react"],["Node.js","nodejs"],["Express","express"],["MongoDB","mongodb"],["Stream SDK",null,"video"],["TanStack Query",null,"layers"]],
-      links: [["Repo","https://github.com/AkshatPandey2006/Stream_Video_and_Chat?tab=readme-ov-file"],["Live","https://stream-video-and-chat.onrender.com/login"],["Video","https://www.youtube.com/watch?v=oExpLqHjnMk"]] }
+    { name: "Sketchroom", img: "sketch.png", desc: "",
+      points: ["Built a **real-time collaborative whiteboard** (live cursors, chat, **session replay**) synced over **Socket.IO**.",
+               "Wrote a **custom Canvas 2D renderer**: infinite pan/zoom, hit-testing, minimap and PNG export.",
+               "Added **peer-to-peer voice (WebRTC, PeerJS)** that keeps audio off the server; rate limiting and payload caps."],
+      tech: [["React","react"],["Node.js","nodejs"],["Express","express"],["Socket.IO","socketio"],["Canvas 2D",null,"code"]],
+      links: [["Repo","https://github.com/AkshatPandey2006/Real-Code-Editor"],["Live","https://real-code-editor-4yx6.onrender.com/"]] },
+    { name: "Streamify", img: "str.png", desc: "",
+      points: ["Built a **MERN language exchange platform** with **real-time chat and video calls**; **50+ accounts**.",
+               "Integrated **Stream SDK** for **screen sharing** and message **pinning, reactions, editing and deletion**.",
+               "Built **JWT cookie auth** and a **friend request system**, with data fetching via **TanStack Query**."],
+      tech: [["React","react"],["Node.js","nodejs"],["Express","express"],["MongoDB","mongodb"],["Stream SDK",null,"video"],["TanStack Query",null,"layers"]],
+      links: [["Repo","https://github.com/AkshatPandey2006/Stream_Video_and_Chat?tab=readme-ov-file"],["Live","https://stream-video-and-chat.onrender.com/login"]] }
   ],
 
   /* scale = rating tiers for the ladder under each platform (bands are the tier start values) */
