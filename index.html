@@ -240,7 +240,7 @@
   /* problem solving + rating ladders */
   .cp-list{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
   .cp-row{display:grid;grid-template-columns:1fr auto 1fr;column-gap:28px;row-gap:20px;align-items:center;padding:30px 36px;border-top:2px dotted var(--dot)}
-  .cp-row:first-child{border-top:0}
+  .cp-row:first-of-type{border-top:0}
   .cp-plat{font-family:var(--serif);font-size:34px;line-height:1.05;letter-spacing:-.01em}
   .cp-rank{color:var(--accent);font-size:13.5px;margin-top:6px}
   .cp-big{font-family:var(--serif);font-size:76px;line-height:1;letter-spacing:-.02em;text-align:center;font-variant-numeric:tabular-nums}
@@ -389,6 +389,73 @@
     img[data-fade]{filter:none;transform:none;transition:opacity .2s}
     .skel::before{animation:none}
     .segs.fillc,.bar .dot{transition:none}
+  }
+
+  /* ===== section character ===== */
+  /* experience: git branch */
+  #work .bc{background:none;border:0;border-radius:0;border-left:2px solid var(--line2);margin-left:8px}
+  #work .bc-in{padding:0 0 0 30px}
+  #work .bc-in::before{content:"";position:absolute;left:-9px;top:24px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid #2da44e}
+  .gitline{font:12.5px "JetBrains Mono",monospace;color:var(--muted);margin-bottom:18px}
+  .gitline b{color:#2da44e;font-weight:500}
+
+  /* leadership: lanyard badges */
+  #leadership .bc{border-top:6px solid var(--accent);border-radius:8px 8px 22px 22px}
+  #leadership .bc::before{content:"";position:absolute;left:50%;top:10px;width:54px;height:8px;margin-left:-27px;border-radius:9px;background:var(--bg);border:1px solid var(--line2)}
+
+  /* projects: a live scene for each */
+  .scene{height:92px;margin-bottom:12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;gap:5px}
+  .wave i{width:4px;height:52px;border-radius:9px;background:#8b5cf6;transform:scaleY(.15);animation:wave 1.1s ease-in-out infinite;animation-delay:calc(var(--n) * -.13s)}
+  @keyframes wave{50%{transform:scaleY(1)}}
+  .draw{background:radial-gradient(var(--dot) 1px,transparent 1.5px) 0 0/16px 16px var(--bg)}
+  .draw svg{width:100%;height:100%}
+  .draw path{fill:none;stroke:#f59e0b;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:ink 4s ease-in-out infinite}
+  @keyframes ink{60%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+  .call{gap:14px}
+  .tile{width:92px;height:62px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;font-size:26px;animation:talk 3s step-end infinite}
+  .tile+.bubble+.tile{animation-delay:-1.5s}
+  @keyframes talk{0%{border-color:#22c55e}50%{border-color:var(--line)}}
+  .bubble{font-size:13px;padding:4px 12px;border-radius:14px 14px 14px 3px;background:#3b82f6;color:#fff;animation:pop 3s ease infinite}
+  @keyframes pop{0%{transform:scale(.4);opacity:0}15%,85%{transform:none;opacity:1}100%{opacity:0}}
+
+  /* problem solving: judge window */
+  .judge{display:flex;align-items:center;gap:7px;padding:12px 18px;border-bottom:1px solid var(--line);font:12.5px "JetBrains Mono",monospace;color:var(--muted)}
+  .judge i{width:10px;height:10px;border-radius:50%;background:#ef4444}.judge i:nth-child(2){background:#f59e0b}.judge i:nth-child(3){background:#22c55e}
+  .judge b{margin-left:auto;color:#22c55e;font-weight:500}
+
+  /* achievements: contest standings */
+  .feats{display:block;border-top:2px solid var(--fg)}
+  .feat,.feat:hover{display:grid;grid-template-columns:44px 170px 1fr auto;gap:14px;align-items:center;padding:16px 4px;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0}
+  .medal{font-size:26px;text-align:center}
+  .feat-m{font-size:32px}.feat-l{margin:4px 0 0}
+  .feat-y{position:static;order:4}
+
+  /* strava */
+  #personal .run{border-top:4px solid #fc4c02}
+  #personal .run .chase,#personal .run .bc-co{color:#fc4c02}
+  .route{display:block;width:100%;height:auto;margin:6px 0 20px;border-radius:14px;border:1px solid var(--line);background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/34px 100%}
+  .route path{fill:none;stroke:#fc4c02;stroke-linecap:round}
+
+  /* chess */
+  .match{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;margin-top:24px}
+  .match .pr{margin-top:0}
+  .board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;position:relative;border:6px solid #5b3a24;border-radius:6px;overflow:hidden}
+  .board i{background:#f0d9b5}.board i.d{background:#b58863}
+  .pc{position:absolute;width:12.5%;height:12.5%;display:grid;place-items:center;font-size:24px;line-height:1;font-style:normal;color:#141414}
+  .pc.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}
+  .knight{left:12.5%;top:87.5%;animation:hop 8s ease-in-out infinite}
+  @keyframes hop{0%,10%{transform:none}20%,35%{transform:translate(100%,-200%)}45%,60%{transform:translate(300%,-300%)}70%,85%{transform:translate(200%,-100%)}95%,100%{transform:none}}
+
+  .off *{animation-play-state:paused!important}
+  @media(max-width:720px){
+    .ticks .tk.last{transform:translateX(-90%)}.match{grid-template-columns:1fr}.board{max-width:260px}
+    .feat,.feat:hover{grid-template-columns:36px 1fr auto}
+    .feat>div:nth-of-type(2){grid-column:2/-1}
+    .feat-y{order:0;grid-column:3;grid-row:1}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .scene *,.knight{animation:none!important}
+    .wave i{transform:scaleY(.6)}.draw path{stroke-dashoffset:0}
   }
 </style>
 </head>
@@ -637,6 +704,7 @@ const roleCard = w => `
   </div></article>`;
 
 section("work", "Experience", DATA.work.map(roleCard).join(""));
+document.querySelectorAll("#work .bc-in").forEach(el => el.insertAdjacentHTML("afterbegin", `<div class="gitline">$ git merge intern/akshat → main <b>✓ merged</b></div>`));
 
 section("projects", "Projects", DATA.projects.map(p => {
   const links = [...p.links].sort((x, y) => (y[0] === "Live") - (x[0] === "Live"));
@@ -651,6 +719,13 @@ section("projects", "Projects", DATA.projects.map(p => {
       <div class="pj-btns">${links.map(([l,u]) => ext(l, u, l === "Live" ? "prime" : "")).join("")}</div>
     </div>
   </div></article>`; }).join(""));
+
+const SCENES = {
+  Panelist: `<div class="scene wave" aria-hidden="true">${Array.from({length:36},(_,i)=>`<i style="--n:${i*7%11}"></i>`).join("")}</div>`,
+  Sketchroom: `<div class="scene draw" aria-hidden="true"><svg viewBox="0 0 600 92"><path pathLength="1" d="M40 62C90 0 130 100 180 45S250 20 290 60S370 80 390 30H480V66H390M505 48l25 18 30-40"/></svg></div>`,
+  Streamify: `<div class="scene call" aria-hidden="true"><span class="tile">🧑‍💻</span><span class="bubble">¡Hola! 👋</span><span class="tile">👩‍🎓</span></div>`
+};
+document.querySelectorAll("#projects .pj").forEach((el, i) => el.insertAdjacentHTML("afterbegin", SCENES[DATA.projects[i].name] || ""));
 
 /* rating ladder: ONE continuous bar, filled from the left start to the current rating */
 const cpScale = c => {
@@ -673,6 +748,7 @@ const cpScale = c => {
 
 section("cp", "Problem Solving", `
   <div class="cp-list">
+    <div class="judge" aria-hidden="true"><i></i><i></i><i></i><span>ratings.cpp</span><b>✓ Accepted</b></div>
     ${DATA.cp.map(c => `
     <div class="cp-row">
       <div><div class="cp-plat">${esc(c.platform)}</div><div class="cp-rank">${esc(c.rank)}</div></div>
@@ -683,25 +759,31 @@ section("cp", "Problem Solving", `
   </div>`);
 
 section("achievements", "Achievements", `
-  <div class="feats">${DATA.achievements.map(a => `
+  <div class="feats">${DATA.achievements.map((a, i) => `
     <div class="feat">
+      <span class="medal" aria-hidden="true">${["🌐","🎓","🏅","⚡","💻","🏆"][i] || "🏅"}</span>
       <span class="feat-y">${esc(a.year)}</span>
-      <div class="feat-m" data-count>${esc(a.metric)}</div>
-      <div class="feat-l">${esc(a.label)}${pctChip(a)}</div>
-      <b>${esc(a.title)}</b><p>${esc(a.desc)}</p>
+      <div><div class="feat-m">${esc(a.metric)}</div>
+      <div class="feat-l">${esc(a.label)}${pctChip(a)}</div></div>
+      <div><b>${esc(a.title)}</b><p>${esc(a.desc)}</p></div>
     </div>`).join("")}</div>`);
 
 section("leadership", "Leadership", DATA.leadership.map(roleCard).join(""));
 
 const P = DATA.personal;
 section("personal", "Personal", `
-  <article class="bc"><div class="bc-in">
+  <article class="bc run"><div class="bc-in">
     <div class="bc-top">
       <div class="bc-id"><h3 class="bc-title">Strava</h3><div class="bc-co">Running</div></div>
       <div class="bc-meta">${ext("Follow", P.strava.url)}</div>
     </div>
-    <div class="pr"><span class="big" data-count>${esc(P.strava.pr)}</span><span class="lbl">${esc(P.strava.prLabel)}</span></div>
+    <div class="pr"><span class="big">${esc(P.strava.pr)}</span><span class="lbl">${esc(P.strava.prLabel)}</span></div>
     <div class="chase">${esc(P.strava.chasing)}</div>
+    <svg class="route" viewBox="0 0 620 180" aria-hidden="true">
+      <path d="M40 130C60 60 130 30 200 50S290 120 360 100S430 20 510 35S590 120 520 145S400 130 330 150S120 185 40 130Z" stroke-width="4" opacity=".25"/>
+      <path id="trail" d="M40 130C60 60 130 30 200 50S290 120 360 100S430 20 510 35S590 120 520 145S400 130 330 150S120 185 40 130Z" stroke-width="4"/>
+      <text id="runner" font-size="30" text-anchor="middle">🏃</text>
+    </svg>
     <div class="gallery">${P.strava.photos.map(src => `<div class="ph skel"><img data-fade loading="lazy" decoding="async" src="${esc(src)}" alt="Run photo" onerror="this.remove()"></div>`).join("")}</div>
   </div></article>
   <article class="bc"><div class="bc-in">
@@ -709,8 +791,14 @@ section("personal", "Personal", `
       <div class="bc-id"><h3 class="bc-title">Chess</h3><div class="bc-co">chess.com</div></div>
       <div class="bc-meta">${ext("Play me", P.chess.url)}</div>
     </div>
-    <div class="pr"><span class="big" data-count>${P.chess.beatenList.at(-1)}</span><span class="lbl">rated bot beaten</span></div>
+    <div class="match">
+      <div class="board" aria-hidden="true">${Array.from({length:64},(_,i)=>`<i class="${(i + (i >> 3)) % 2 ? "d" : ""}"></i>`).join("")}
+        ${[["♚",6,0,""],["♜",5,0,""],["♟",5,1,""],["♟",6,1,""],["♟",7,1,""],["♛",3,2,""],["♟",5,6,"w"],["♟",6,6,"w"],["♟",7,6,"w"],["♜",5,7,"w"],["♚",6,7,"w"]].map(([p,x,y,c]) => `<span class="pc ${c}" style="left:${x*12.5}%;top:${y*12.5}%">${p}\uFE0E</span>`).join("")}
+        <span class="pc w knight">♞\uFE0E</span>
+      </div>
+      <div><div class="pr"><span class="big">${P.chess.beatenList.at(-1)}</span><span class="lbl">rated bot beaten</span></div>
     <div class="chase">${P.chess.target} target next</div>
+    </div></div>
     <div class="ladder">
       <div class="track">
         <div class="fill" style="width:${P.chess.beatenList.at(-1) / P.chess.target * 100}%"></div>
@@ -793,54 +881,24 @@ $("themeBtn").addEventListener("click", () => {
   setTimeout(() => root.classList.remove("theme-anim"), 450);
 });
 
-/* ================= CARD TILT (no cursor glow) ================= */
-const CARD_SEL = ".bc, .cp-list, .feat";
-let gx = 0, gy = 0, gRaf = 0, hotCard = null, hasPointer = false;
-
-const clearTilt = c => { c.style.removeProperty("--rx"); c.style.removeProperty("--ry"); };
-const setHot = card => {
-  if (hotCard && hotCard !== card) { hotCard.classList.remove("hot"); clearTilt(hotCard); }
-  hotCard = card;
-  if (card) card.classList.add("hot");
+/* ================= SCENE MOTION ================= */
+const trail = $("trail"), runner = $("runner"), len = trail.getTotalLength();
+const place = f => {
+  const p = trail.getPointAtLength(f * len);
+  runner.setAttribute("x", p.x); runner.setAttribute("y", p.y + 6);
+  trail.style.strokeDasharray = `${f * len} ${len}`;
 };
-const tiltMax = c => c.classList.contains("feat") ? 2.5 : c.classList.contains("bc") ? 1.2 : 0;
-
-const updateHover = target => {
-  let card = target && target.closest ? target.closest(CARD_SEL) : null;
-  /* small hysteresis so a lifted/tilted card doesn't flicker at its edge */
-  if (!card && hotCard) {
-    const r = hotCard.getBoundingClientRect();
-    if (gx > r.left - 8 && gx < r.right + 8 && gy > r.top - 8 && gy < r.bottom + 8) card = hotCard;
+let running = false, raf = 0;
+const lap = t => { place((t % 9000) / 9000); raf = running ? requestAnimationFrame(lap) : 0; };
+if (REDUCE) place(1);
+const sceneIO = new IntersectionObserver(es => es.forEach(e => {
+  e.target.classList.toggle("off", !e.isIntersecting);
+  if (e.target.classList.contains("run") && !REDUCE) {
+    running = e.isIntersecting;
+    if (running && !raf) raf = requestAnimationFrame(lap);
   }
-  if (card) {
-    const r = card.getBoundingClientRect();
-    const m = REDUCE ? 0 : tiltMax(card);
-    if (m) {
-      const px = Math.max(-.5, Math.min(.5, (gx - r.left) / r.width - .5));
-      const py = Math.max(-.5, Math.min(.5, (gy - r.top) / r.height - .5));
-      card.style.setProperty("--ry", (px * 2 * m).toFixed(2) + "deg");
-      card.style.setProperty("--rx", (-py * 2 * m).toFixed(2) + "deg");
-    }
-    setHot(card);
-  } else {
-    setHot(null);
-  }
-};
-
-window.addEventListener("pointermove", e => {
-  if (e.pointerType === "touch") return;
-  hasPointer = true;
-  gx = e.clientX; gy = e.clientY;
-  const t = e.target;
-  if (!gRaf) gRaf = requestAnimationFrame(() => { gRaf = 0; updateHover(t); });
-}, { passive: true });
-
-window.addEventListener("scroll", () => {
-  if (!hasPointer || gRaf) return;
-  gRaf = requestAnimationFrame(() => { gRaf = 0; updateHover(document.elementFromPoint(gx, gy)); });
-}, { passive: true });
-
-document.documentElement.addEventListener("mouseleave", () => setHot(null));
+}));
+document.querySelectorAll(".scene, .match, .run").forEach(el => sceneIO.observe(el));
 
 /* ================= COUNT-UP ================= */
 const parseCount = s => {
